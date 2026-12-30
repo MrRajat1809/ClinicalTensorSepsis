@@ -54,7 +54,7 @@ The [user guide](https://mrrajat1809.github.io/ClinicalTensorSepsis/) takes over
 
 The package is in `clinicaltensorsepsis/`. The analyses of the article are in `src/`, and its figures in `Figures/`. The article asks what happens to the alarms of a sepsis model when only the definition of sepsis changes.
 
-To reproduce it, you need all five databases (37 GB as downloaded), Docker with 6 GB of memory and up to 31 hours on a laptop. Say in `databases.ini` where the databases are, as [the guide shows](https://mrrajat1809.github.io/ClinicalTensorSepsis/getting_started/run_on_the_full_databases.html), and put this file into the folder of the code. Then:
+To reproduce it, you need all five databases (37 GB as downloaded) and Docker with 6 GB of memory. On a laptop, plan about a day: 9 hours for the data and the rest for the analyses. Say in `databases.ini` where the databases are, as [the guide shows](https://mrrajat1809.github.io/ClinicalTensorSepsis/getting_started/run_on_the_full_databases.html), and put this file into the folder of the code. Then:
 
 ```bash
 bash docker/start.sh build
