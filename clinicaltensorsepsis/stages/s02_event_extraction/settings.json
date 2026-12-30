@@ -1,0 +1,34 @@
+{
+  "protocol": "The event extraction stage turns the measurements of every database into one kind of table (one row per reading, in one unit, in minutes from ICU admission), and the drugs, cultures, operations and organ support into another (one row per record, with a start and, where known, an end). Which source item is which measurement, and in what unit, is listed in the measurements.csv of each database, in clinicaltensorsepsis/databases/. Nothing is dropped for being implausible: such rows keep the value the source has and carry a flag. The databases and their folders are those of stage 01.",
+  "settings": {
+    "minutes_before_admission": {
+      "value": 1440,
+      "reason": "Laboratory results from the emergency department often name the patient but not the admission. They are given to an admission when they fall inside it or in the 24 hours before it."
+    },
+    "monitor_minutes": {
+      "value": 60,
+      "reason": "eICU stores a monitor reading every 5 minutes and HiRID every 2 minutes. SICdb gives hourly averages, and nurses in MIMIC chart about once an hour, so hourly averages are the closest match between the databases. An average hides the lowest reading of the hour."
+    },
+    "infusion_carry_minutes": {
+      "value": 120,
+      "reason": "MIMIC-IV, SICdb and HiRID record when an infusion starts and stops. CareVue and eICU only show the rate each time a nurse charted it, about once an hour, so a rate is taken to hold until the next entry, for two hours at most. That bridges one missed entry without making up a long infusion."
+    }
+  },
+  "fixed": {
+    "a result below the limit of a test": {
+      "value": "the limit",
+      "reason": "A result such as \"<0.2\" is a normal bilirubin. Leaving such results out would remove the healthiest values and make a score look worse than it is."
+    }
+  },
+  "checks": {
+    "flagged_share_warning": 0.05,
+    "known_share_warning": 0.9,
+    "flagged_treatment_share_warning": 0.15,
+    "not_recognised_share_warning": 0.02,
+    "disagreeing_share_warning": 0.01,
+    "unit_median_ratio_warning": 3,
+    "unit_median_minimum_readings": 50,
+    "median_minimum_stays": 30
+  },
+  "medians_in_report": {"demo": true, "full": false}
+}

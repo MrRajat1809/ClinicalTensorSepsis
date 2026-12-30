@@ -1,0 +1,31 @@
+{
+  "releases": {
+    "full": {
+      "release": "3.1",
+      "expected_stays": 94458,
+      "expected_source": "PhysioNet page of MIMIC-IV v3.1, counted for v3.0"
+    },
+    "demo": {
+      "path": "demo/mimic-iv-clinical-database-demo-2.2",
+      "release": "demo 2.2",
+      "expected_stays": 140,
+      "expected_source": "counted in the demo"
+    }
+  },
+  "infection_rule": {
+    "value": ["culture"],
+    "reason": "A culture with an antibiotic is the rule of Sepsis-3 (Seymour 2016)."
+  },
+  "evidence_level": {
+    "value": 1,
+    "reason": "Cultures and antibiotics, both to the minute."
+  },
+  "norepinephrine_written_as": {
+    "value": "base",
+    "reason": "SOFA-2 asks for the dose of the base, and 1 mg of base is 2 mg of the bitartrate (Ranzani 2025, footnote k). MIMIC-IV does not say which of the two it writes. Product labels in the United States give the base. Stage 05 shows what a wrong guess would change."
+  },
+  "may_share_patients_with": {
+    "value": ["mimic3-carevue", "eicu-crd"],
+    "reason": "CareVue comes from the same hospital in an earlier era: stays were checked, persons cannot be. Shared patients with eICU cannot be ruled out (Tranchellini 2026)."
+  }
+}

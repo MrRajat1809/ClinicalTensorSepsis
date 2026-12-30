@@ -1,0 +1,19 @@
+{% extends "!page.html" %}
+{% block body %}<script>localStorage.setItem("theme", "light");</script>
+{{ super() }}{% endblock %}
+{% block right_sidebar %}
+<div class="toc-sticky">
+  {% if not furo_hide_toc %}
+  <div class="toc-scroll">
+    <div class="toc-title-container"><span class="toc-title">{{ _("On this page") }}</span></div>
+    <div class="toc-tree-container"><div class="toc-tree">{{ toc }}</div></div>
+  </div>
+  {% endif %}
+  <div class="margin">
+    <a class="one-stay" href="{{ pathto('looking_inside/one_stay_from_table_to_label') }}">
+      {% include "score_of_one_stay.svg" %}
+      <span>The SOFA score of one ICU stay, hour by hour</span>
+    </a>
+  </div>
+</div>
+{% endblock %}

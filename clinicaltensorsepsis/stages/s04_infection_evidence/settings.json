@@ -1,0 +1,119 @@
+{
+  "protocol": "The infection evidence stage finds suspected infection in every ICU stay. It joins the doses of antibiotics into runs and courses, judges which of them may be a treatment, looks for a second sign of infection near the start of each, and keeps the first infection that qualifies. Two rules are applied to every database: the strictest one that it supports, and one that is the same for all. Every antibiotic, every pair and the reason for every stay without an infection are kept. No label depends on how the stay ended, and each carries the moment from which it was known. What counts as an infection diagnosis is listed in databases/word_lists/infection_diagnoses.csv.",
+  "rules": {
+    "best available": {
+      "view": "everything",
+      "evidence": {"from database_facts.json": "infection_rule"},
+      "reason": "The strictest rule that the database supports. A culture with an antibiotic is the rule of Sepsis-3 (Seymour 2016). Few hospitals in eICU recorded cultures, so an infection diagnosis with an antibiotic counts there as well (Zhu 2026), and so does an antibiotic that the ICU team called a treatment. SICdb has neither cultures nor timed diagnoses, and HiRID neither cultures nor diagnoses, so only the antibiotics are left."
+    },
+    "common": {
+      "view": "intensive care only",
+      "evidence": ["course"],
+      "reason": "The same rule and the same part of the record in all databases, so that a difference between them does not come from the rule. SICdb and HiRID show only the drugs of the ICU, so the others are cut to the same part."
+    }
+  },
+  "settings": {
+    "drugs_that_count": {
+      "value": ["antibiotic"],
+      "reason": "Seymour 2016 used antibiotics by mouth or injection. eICU names antifungal and antiviral drugs only in notes, so counting them would make the databases less alike."
+    },
+    "samples_that_count": {
+      "value": ["culture", "pathogen_test: clostridium difficile"],
+      "reason": "Seymour 2016 counted cultures from any site and the test for the toxin of C. difficile. Searches for carriage, such as MRSA swabs, were set aside in stage 02."
+    },
+    "antibiotic_after_culture_minutes": {
+      "value": 4320,
+      "reason": "Seymour 2016: where the culture came first, the antibiotic must follow within 72 hours."
+    },
+    "culture_after_antibiotic_minutes": {
+      "value": 1440,
+      "reason": "Seymour 2016: where the antibiotic came first, the culture must follow within 24 hours."
+    },
+    "diagnosis_window_minutes": {
+      "value": 2880,
+      "reason": "Zhu 2026 gives no limit. Two days before or after is the window of the CDC for events that belong to one infection (Rhee 2017; CDC toolkit 2018)."
+    },
+    "starts_tested": {
+      "value": "every",
+      "reason": "A patient already on an antibiotic who then has a culture and a new drug has a new suspected infection. Testing only the first antibiotic would miss it."
+    },
+    "minimum_days": {
+      "value": 4,
+      "reason": "An antibiotic around an operation that goes on for this long is a treatment, not prevention. Four days mark a presumed serious infection in the definition of the CDC, which was checked against medical records (Rhee 2017). On MIMIC-IV, three days in place of four let in many more patients after operations who had no infection by the rule of Sepsis-3."
+    },
+    "skipped_days": {
+      "value": 1,
+      "reason": "One day without a dose does not end a run of the same drug, which may be given every second day when the kidneys fail (CDC toolkit 2018). Another drug must follow on the next day to belong to the same course."
+    },
+    "short_courses_count": {
+      "value": "always",
+      "reason": "Seymour 2016 left out only single doses. Doctors often stop early when the culture stays negative, but the infection was suspected. A minimum number of days would also let the future into the label: who dies or goes home on day 2 cannot reach day 4."
+    },
+    "excuse_who_died_or_left": {
+      "value": false,
+      "reason": "The CDC counts a course that is too short if the patient died or left. That suits the counting of cases afterwards, but here it would make the label depend on death, and a model of death would learn it."
+    },
+    "set_aside_single_doses": {
+      "value": true,
+      "reason": "Seymour 2016 left out antibiotics given as a single dose. An order that ran for half a day or more is never taken for a single dose, even where the ICU stay shows only a little of it."
+    },
+    "set_aside_prevention": {
+      "value": true,
+      "reason": "Antibiotics given to prevent an infection look like a treatment, and the operation itself raises the SOFA score. Seymour 2016 left out doses given in the operating room."
+    },
+    "operation_window_minutes": {
+      "value": 1440,
+      "reason": "The first dose is given in the hour or two before the operation, and prevention should end within 24 hours after it (Bratzler 2013). An operation without a time is taken to be at ICU admission."
+    },
+    "preventive_drugs": {
+      "value": ["cefazolin", "cefuroxime", "cefoxitin", "cefotetan", "cefotaxime", "ceftriaxone", "cefamandole", "ampicillin", "ampicillin-sulbactam", "amoxicillin-clavulanate", "ertapenem", "vancomycin", "clindamycin", "gentamicin", "aztreonam", "metronidazole", "ciprofloxacin", "levofloxacin", "moxifloxacin", "sulfamethoxazole-trimethoprim"],
+      "reason": "The drugs recommended for use before operations (Bratzler 2013, Table 2), with cefamandole and amoxicillin-clavulanate, which are close relatives of two of them. Piperacillin-tazobactam is left out because it is recommended only for liver transplants. A short run of any other drug is not taken for prevention."
+    },
+    "minutes_before_admission": {
+      "value": 1440,
+      "reason": "Organ failure is scored from 48 hours before to 24 hours after an infection begins (Seymour 2016). An infection that began more than 24 hours before ICU admission cannot be scored in the ICU."
+    }
+  },
+  "fixed": {
+    "an infection begins with": {
+      "value": "the antibiotic or the second sign, whichever came first",
+      "reason": "Seymour 2016 took the first of the two events. With a diagnosis, or with no second sign, it is always the antibiotic."
+    },
+    "a course of antibiotics alone": {
+      "value": "needs a dose by injection",
+      "reason": "The CDC asks for at least one dose by injection (toolkit 2018). Without a culture, a drug taken by mouth alone is often long-term prevention. Where the route is not recorded, as in SICdb, the course counts."
+    },
+    "a planned admission under surgeons": {
+      "value": "counts as an operation",
+      "reason": "CareVue has no record of operations. A planned admission under the care of surgeons nearly always means one."
+    }
+  },
+  "comparisons": {
+    "reference": "best available",
+    "agreement_tested_on": "mimiciv",
+    "variants": [
+      {"name": "common rule", "rule": "common"},
+      {"name": "common rule, at least 4 days", "rule": "common", "settings": {"short_courses_count": "with a second sign"}},
+      {"name": "common rule, at least 4 days, unless the patient died or left", "rule": "common", "settings": {"short_courses_count": "with a second sign", "excuse_who_died_or_left": true}},
+      {"name": "common rule, prevention ends by day 3", "rule": "common", "settings": {"minimum_days": 3}},
+      {"name": "common rule, prevention not set aside", "rule": "common", "settings": {"set_aside_prevention": false}},
+      {"name": "any antibiotic in the ICU", "rule": "common", "evidence": ["any"]},
+      {"name": "course alone, whole hospital stay", "rule": "common", "view": "everything"},
+      {"name": "infection diagnosis with an antibiotic", "rule": "best available", "evidence": ["diagnosis"]},
+      {"name": "antibiotics known only by date", "rule": "best available", "cut_to_dates": true, "databases": ["mimiciv"]},
+      {"name": "best available, unless the patient died or left", "rule": "best available", "settings": {"excuse_who_died_or_left": true}},
+      {"name": "best available, at least 4 days", "rule": "best available", "settings": {"short_courses_count": "never"}},
+      {"name": "best available, only the first antibiotic tested", "rule": "best available", "settings": {"starts_tested": "first"}},
+      {"name": "best available, prevention not set aside", "rule": "best available", "settings": {"set_aside_prevention": false}},
+      {"name": "best available, single doses count", "rule": "best available", "settings": {"set_aside_single_doses": false}}
+    ]
+  },
+  "checks": {
+    "minimum_stays": 1000,
+    "infected_band": [0.1, 0.75],
+    "diagnosis_ratio": 1.5,
+    "common_rule_agreement": 0.5,
+    "date_only_agreement": 0.9
+  },
+  "medians_in_report": {"demo": true, "full": false}
+}

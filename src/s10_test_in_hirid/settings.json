@@ -1,0 +1,36 @@
+{
+  "memory": "1GB",
+  "protocol": "HiRID records neither cultures nor diagnoses, so its label rests on ICU antibiotics alone. This stage tests there whether the starting score decides which alarms are right. It trains a model in HiRID, judges its alarms with each starting score, and moves the models of stage 09 to HiRID with their thresholds. Splits, inputs, models, thresholds and alarms are made as in stage 09.",
+  "databases": {
+    "value": ["hirid"],
+    "reason": "The database whose label can rest on ICU antibiotics alone and on nothing else."
+  },
+  "bootstrap_by": {
+    "value": "patient",
+    "reason": "HiRID has one hospital, so patients are drawn. It gives every admission its own patient number."
+  },
+  "settings": {
+    "main": {
+      "value": ["common", "SOFA", "zero"],
+      "reason": "ICU antibiotics alone, the original SOFA and a starting score of zero: the closest to the main definition that HiRID allows."
+    }
+  },
+  "operated_on": {
+    "value": {"as recorded": null, "everyone": "operation", "nobody": "none recorded"},
+    "reason": "After an operation, a course of a drug used for prevention that lasts under four days is no infection (stage 04). HiRID tells an operation only by the surgical APACHE groups, at admission. Labels made as if everyone, and as if nobody, had been operated on enclose the truth."
+  },
+  "answers": {
+    "fewest_right": {
+      "value": 1000,
+      "reason": "Alarms right with either starting score that are needed to judge. With fewer, the interval is too wide to say anything."
+    },
+    "right_with_both": {
+      "value": 0.5,
+      "reason": "The two starting scores disagree on most right alarms if under half of those right with either are right with both. This holds if the whole 95% CI lies below one half, and fails if it lies above."
+    },
+    "no_longer_right": {
+      "value": 0.2,
+      "reason": "The least share of the right alarms that the first score seen turns into wrong ones."
+    }
+  }
+}

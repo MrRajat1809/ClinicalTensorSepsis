@@ -1,0 +1,5 @@
+concept,kind,purpose,table,item,match,label,note
+surgery,operation,,observation_tables,^9990002:(10[7-9]|11[0-4])$,pattern,,APACHE II group of a surgical patient
+surgery,operation,,observation_tables,^9990004:(199|20[0-5])$,pattern,,APACHE IV group of a surgical patient
+surgery,no operation before admission,,observation_tables,^9990002:(9[89]|10[0-6])$,pattern,,APACHE II group of a patient without an operation
+surgery,no operation before admission,,observation_tables,^9990004:(19[0-8]|206)$,pattern,,APACHE IV group of a patient without an operation

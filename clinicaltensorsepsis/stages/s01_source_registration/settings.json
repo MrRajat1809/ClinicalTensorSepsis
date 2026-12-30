@@ -1,0 +1,5 @@
+{
+  "protocol": "The source registration stage finds the tables of each database in the folder given in databases.ini, compares them with the published checksums, and counts the ICU stays that have any record of each clinical concept. It downloads nothing and changes nothing in the source folders. Files in outputs/ hold exact counts; files in reports/ round every count of stays to the nearest ten and hide the smallest.",
+  "round_counts_to": 10,
+  "verify_checksums": true
+}

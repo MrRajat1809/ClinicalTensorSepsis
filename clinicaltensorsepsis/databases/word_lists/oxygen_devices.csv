@@ -1,0 +1,8 @@
+pattern,device,note
+(high|hi)[ -]*flow (neb|mask),other,A nebulizer or mask whose oxygen is set at the device
+ventilator|\bvent\b|\bett\b|endotrach|mechanical|\bintubated|bi-?pap|cpap|non-?invasive|\bniv\b|nippv|\bavaps\b|(high|hi)[ -]*flow|\bhfnc\b|\bhhfnc\b|hf ?nc|vapo?r?-?therm|optiflow|\bairvo\b|heated high,machine,The oxygen is set at the device
+^none|room ?air|^r\.? ?/?a\.?$,room air,
+rebreather|\bnrb|\bnrm\b|reservoir,mask with reservoir,
+venti|tent|aerosol|collar|trach|t[ -]?piece|t-?bar|oxy|oxi|blow ?by|neb|hood|ambu|misty,other,The flow alone does not say how much oxygen is inhaled
+cann?ula|\bnc\b|^nch?$,nasal cannula,
+mask,simple mask,

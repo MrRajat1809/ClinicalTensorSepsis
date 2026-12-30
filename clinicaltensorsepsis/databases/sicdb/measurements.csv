@@ -1,0 +1,71 @@
+concept,table,item,match,unit,label,other_unit,refuse_unit,note
+heart_rate,data_float_h,707,exact,/min,HeartRateECG,,,
+heart_rate,data_float_h,724,exact,/min,HeartRateABP,,,
+heart_rate,data_float_h,708,exact,/min,HeartRateSPO2,,,
+respiratory_rate,data_float_h,2274,exact,/min,RespRateEKG,,,
+respiratory_rate,data_float_h,719,exact,/min,RespRate,,,Measured by the ventilator
+temperature,data_float_h,709,exact,°C,Temperature,,,
+spo2,data_float_h,710,exact,%,SPO2,,,
+systolic_pressure,data_float_h,701,exact,mmHg,BloodPressureArterialSystolic,,,
+diastolic_pressure,data_float_h,702,exact,mmHg,BloodPressureArterialDiastolic,,,
+mean_pressure,data_float_h,703,exact,mmHg,BloodPressureArterialMAP,,,
+systolic_pressure,data_float_h,704,exact,mmHg,BloodPressureNISystolic,,,
+diastolic_pressure,data_float_h,705,exact,mmHg,BloodPressureNIDiastolic,,,
+mean_pressure,data_float_h,706,exact,mmHg,BloodPressureNIMAP,,,
+rass,data_float_h,3123,exact,points,RASS - Richmond Agitation-Sedation Scale,,,
+sofa_recorded,data_float_h,3139,exact,points,SOFA,,,"Worked out by the source, about the 24 hours after its time and without the brain. Only to check ours, never as input to a model"
+fio2,data_float_h,2283,exact,%,FIO2,,,
+fio2,laboratory,684:,exact,%,FiO2 (BGA),,,
+peep,data_float_h,2278,exact,mbar,PEEP,,,
+oxygen_flow,data_float_h,3144,exact,L/min,O2 Flow,,,
+oxygen_flow,data_float_h,3143,exact,L/min,Optiflow Flow,,,High-flow nasal oxygen
+oxygen_flow,data_float_h,3141,exact,L/min,Oxyflow Flow,,,High-flow nasal oxygen
+fio2,data_float_h,3142,exact,%,Optiflow O2,,,High-flow nasal oxygen
+fio2,data_float_h,3140,exact,%,Oxyflow O2,,,High-flow nasal oxygen
+urine,data_float_h,725,exact,mL,Urine (c),,,"The guide says quantities are summed over the hour, not averaged"
+,data_float_h,2322,exact,,DrainageSum,,,Left out: drains other than urine
+pao2,laboratory,689:2296,exact,mmHg,PO2 (BGA),,,Marked as arterial
+po2_unspecified,laboratory,689:,exact,mmHg,PO2 (BGA),,,Not marked as arterial
+po2_not_arterial,laboratory,694:,exact,mmHg,PO2 (BGA) ven,,,
+po2_not_arterial,laboratory,695:,exact,mmHg,PO2 (BGA) kap,,,
+po2_not_arterial,laboratory,699:,exact,mmHg,PO2 (BGA) gemV,,,
+ph,laboratory,688:2296,exact,pH,PH (BGA),,,Marked as arterial
+ph,laboratory,688:,exact,pH,PH (BGA),,,Not marked as arterial
+pao2_fio2_recorded,laboratory,3135:2296,exact,mmHg,PaO2/FiO2 (BGA),,,"Worked out by the source, which gives the unit as %"
+,laboratory,664:2296,exact,,PO2 (T) (BGA),,,"Left out: the same sample as item 689, corrected for temperature"
+lactate,laboratory,657:,exact,mmol/L,Lactat (BGA),,,
+lactate,laboratory,657:2296,exact,mmol/L,Lactat (BGA),,,
+lactate,laboratory,465:,exact,mmol/L,Lactat (ZL),,,
+creatinine,laboratory,367:,exact,mg/dL,Kreatinin (ZL),,,
+bilirubin,laboratory,333:,exact,mg/dL,Bilirubin (gesamt) (ZL),,,
+platelets,laboratory,314:,exact,10^9/L,Thrombocyten (ZL),,,"The source writes the unit G/L as ""g/L"""
+white_cells,laboratory,301:,exact,10^9/L,Leukocyten (ZL),,,"The source writes the unit G/L as ""g/L"""
+hemoglobin,laboratory,289:,exact,g/dL,Hämoglobin (ZL),,,
+hemoglobin,laboratory,658:,exact,g/dL,Hämoglobin (BGA),,,
+hemoglobin,laboratory,658:2296,exact,g/dL,Hämoglobin (BGA),,,
+sodium,laboratory,469:,exact,mmol/L,Natrium (ZL),,,
+sodium,laboratory,686:,exact,mmol/L,Natrium (BGA),,,
+sodium,laboratory,686:2296,exact,mmol/L,Natrium (BGA),,,
+potassium,laboratory,463:,exact,mmol/L,Kalium (ZL),,,
+potassium,laboratory,685:,exact,mmol/L,Kalium (BGA),,,
+potassium,laboratory,685:2296,exact,mmol/L,Kalium (BGA),,,
+bicarbonate,laboratory,456:,exact,mmol/L,Bicarbonat (ZL),,,
+bicarbonate,laboratory,666:,exact,mmol/L,HCO3 act (BGA),,,
+bicarbonate,laboratory,666:2296,exact,mmol/L,HCO3 act (BGA),,,
+urea_nitrogen,laboratory,355:,exact,mg/dL urea,Harnstoff (ZL),,,"Urea, converted to urea nitrogen"
+glucose,laboratory,348:,exact,mg/dL,Glukose (ZL),,,
+glucose,laboratory,656:,exact,mg/dL,Glukose (BGA),,,
+glucose,laboratory,656:2296,exact,mg/dL,Glukose (BGA),,,
+albumin,laboratory,287:,exact,g/dL,Serum-Albumin (ZL),,,
+inr,laboratory,3128:,exact,ratio,PT / INR,,,
+crp,laboratory,341:,exact,mg/dL,C-reaktives Protein (ZL),,,
+procalcitonin,laboratory,263:,exact,µg/L,Procalcitonin (ZL),,,
+weight,cases,WeightOnAdmission,exact,kg,,,,"Rounded to 5 kg by the source, whose own script divides by 1000, so values in grams are recognized"
+height,cases,HeightOnAdmission,exact,cm,,,,Rounded to 5 cm by the source
+renal_replacement_charted,data_float_h,723,exact,,CRRT Bloodflow,,,
+renal_replacement_charted,data_float_h,730,exact,,CRRT DialysateFlow,,,
+renal_replacement_charted,data_float_h,731,exact,,CRRT SubstitutePrae,,,
+renal_replacement_charted,data_float_h,732,exact,,CRRT SubstitutePost,,,
+renal_replacement_charted,data_float_h,2022,exact,,CRRT Withdrawal,,,
+heart_pump_charted,data_float_h,2024,exact,,ECMO BloodFlow,,,
+heart_pump_charted,data_float_h,2023,exact,,ECMO PumpSpeed,,,

@@ -1,0 +1,61 @@
+{
+  "protocol": "The cohort curation stage describes the ICU stays of every database in the same words, joins back-to-back stays, links the stays of one patient, records how each stay ended, and carries an operation across the hospital stay. No stay is removed. Each one carries the reasons why a study would leave it out under the settings below, and the settings can be changed without repeating the stages before. What the words of each database mean is listed in databases/word_lists/stay_words.csv.",
+  "settings": {
+    "minimum_age": {
+      "value": 18,
+      "reason": "Sepsis-3 and the SOFA score were made for adults (Singer 2016; Seymour 2016). CareVue includes newborns. SICdb gives ages in steps of 5 years, so its youngest adults are known only to within about 2 years."
+    },
+    "minimum_stay_minutes": {
+      "value": 360,
+      "reason": "A score needs a few hours of measurements, and 6 hours is the limit of an earlier benchmark on the same databases (van de Water, ICLR 2024). A longer limit would leave out the patients who die early."
+    },
+    "join_gap_minutes": {
+      "value": 1440,
+      "reason": "MIMIC-III gives one number to all ICU stays that are within 24 hours of each other, and this cannot be undone. The others are joined in the same way, so that a stay means the same thing in all databases. Stays are joined only within one hospital stay."
+    },
+    "hospital_needs_vasopressors": {
+      "value": {"least_share": 0.01, "least_stays": 100},
+      "reason": "In eICU, 13 of the 173 hospitals with at least 100 usable stays have no vasopressor or inotrope on record at all, in any table. In the middle hospital it is 18% of the stays, and 3% at the 10th percentile. So in these the record is missing and not the treatment. The share asked for is our own choice, well under that of any hospital that seems to record them. A hospital with fewer stays cannot be judged and is kept."
+    }
+  },
+  "fixed": {
+    "a stay ends at": {
+      "value": "death, leaving the hospital or leaving the ICU, whichever comes first",
+      "reason": "The end of an ICU stay is the time at which the bed was free, and in MIMIC that is often hours after the death. Without this, values would be carried forward and organs scored for patients who are dead. Where the source gives only a date, the patient is taken to have been there until the end of that day, as real hours would be lost otherwise. Readings after the end are counted and not used."
+    },
+    "a death in the ICU with no time of day": {
+      "value": "the last vital sign",
+      "reason": "eICU gives no time of death, only when the patient left the unit. In the open eICU demo, 25 of the 104 patients who died in the ICU had no vital sign for more than 2 hours before that, and none had a blood sample after the last vital sign. So the measurements stop at the death, and the stay ends there. The same holds for the few deaths in the other databases that have only a date. It is used only for deaths in the ICU."
+    },
+    "stays with no infusion and no procedure on record": {
+      "value": "left out",
+      "reason": "Only for MIMIC-IV. There 53% of the usable stays from 2020 to 2022 have no infusion and no procedure on record, against at most 0.4% in any earlier years. Their chart is complete, and vasopressors or inotropes were ordered for the vein in 56% of them, so the record is missing and not the treatment. Scored as if nothing was given, their organ scores would be too low. Deaths (17% against 15%), units and length of stay are much like those of the other stays of these years, so leaving them out changes the mix little. A stay counts as one of them if an ICU stay in it of at least the minimum length has neither."
+    },
+    "stays with no drug order on record": {
+      "value": "left out",
+      "reason": "A stay with no order of any drug in the main table of drug orders lacks that part of its record: in MIMIC-IV it is 0.2% of the usable stays, in HiRID 0.1% and in SICdb fewer than 10, but in MIMIC-III CareVue 16.5%, as MIMIC-III has prescriptions only from 2003 on (Johnson 2018), and in eICU 18.3%, as some hospitals do not fill its table of medication. These are about half of the stays with no antibiotic in CareVue and eICU, which would count as stays without an infection. The rule looks at any drug, not at antibiotics, so it does not choose by infection. As for infusions above and vasopressors below, the record is missing and not the treatment. The same rule in all databases."
+    },
+    "intermediate care": {
+      "value": "left out",
+      "reason": "These units give no invasive ventilation in SICdb, and eICU records step-down beds as stays of their own. A patient who was also in an ICU during the stay counts as intensive care."
+    },
+    "later stays of a patient": {
+      "value": "kept",
+      "reason": "Keeping only the first stay can lose a later stay with sepsis, so that choice belongs after the sepsis label. Every stay names its patient, so that the stays of one patient can be kept together when the data are split. eICU does not give the order of two hospital stays in the same year."
+    }
+  },
+  "checks": {
+    "unknown_share_warning": 0.02,
+    "doubt_share_warning": 0.02,
+    "mortality_band": [0.02, 0.25],
+    "death_at_end_share": 0.9,
+    "support_ratio": 0.5,
+    "support_minimum_stays": 100,
+    "minimum_stays": 1000
+  },
+  "overlap": {
+    "pair": ["mimic3-carevue", "mimiciv"],
+    "minimum_samples": 3
+  },
+  "medians_in_report": {"demo": true, "full": false}
+}

@@ -1,0 +1,32 @@
+{
+  "releases": {
+    "full": {
+      "release": "1.0.8",
+      "expected_stays": 27350,
+      "expected_source": "27,386 in Rodemund et al., Sci Data 2024, less the 36 invalid cases that the changelog says v1.0.7 removed"
+    },
+    "demo": {
+      "path": "outputs/synthetic_sicdb",
+      "release": "synthetic",
+      "expected_stays": 60,
+      "expected_source": "made by databases/sicdb/invented_patients.py",
+      "synthetic": true
+    }
+  },
+  "infection_rule": {
+    "value": ["course"],
+    "reason": "It has neither cultures nor timed diagnoses, so only the antibiotics are left."
+  },
+  "evidence_level": {
+    "value": 4,
+    "reason": "No cultures, and mostly the antibiotics of the ICU."
+  },
+  "norepinephrine_written_as": {
+    "value": "base",
+    "reason": "SOFA-2 asks for the dose of the base, and 1 mg of base is 2 mg of the bitartrate (Ranzani 2025, footnote k). SICdb does not say which of the two it writes. Product labels in Austria give the base. Stage 05 shows what a wrong guess would change."
+  },
+  "may_share_patients_with": {
+    "value": [],
+    "reason": "Its hospital, in Salzburg, Austria, is in no other database."
+  }
+}

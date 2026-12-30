@@ -1,0 +1,28 @@
+field,pattern,value,note
+sex,^(m|male|man|männlich|mann)$,male,
+sex,^(f|w|female|woman|weiblich|frau)$,female,
+outcome,expired|dead|death|died|deceased|verstorben|gestorben|sterbefall|exitus|^tod,died,
+outcome,alive|surviv|lebend|überlebt|discharged|transfer|entlass|verleg,alive,"After the line above so that ""discharged dead"" is a death. A patient moved to another hospital left alive"
+level,neonat|newborn|nursery|\bNICU\b|\bNWARD\b,neonatal,
+level,step.?down|intermediate|^INIC$|^INID$,intermediate,"INIC and INID: no invasive ventilation, CRRT or ECMO (SICdb documentation)"
+level,intensive|\b[A-Z]*ICU\b|\bCCU\b|\bCSRU\b|^CWIN$|^INBD$|^INCV$|^CWCVC?$,intensive,"CWIN, INBD, INCV and CWCV: high level intensive care (SICdb documentation)"
+level,^(PACU|Medicine|Surgery/Trauma)$,unknown,"MIMIC-IV counts these as ICU stays, though the names are those of a recovery room and of wards"
+level,^(AUOP|NEAT|NCIN|NEIN)$,unknown,Not in the SICdb documentation
+stay_type,stepdown,intermediate,eICU: the bed was a step-down bed even where the unit is an ICU
+unit,neonat|newborn|nursery|\bNICU\b|\bNWARD\b,neonatal,
+unit,trauma|\bTSICU\b,trauma,
+unit,neuro,neurological,
+unit,^CCU-CTICU$,heart,"Medical and surgical heart patients in one unit"
+unit,vascular intensive|\bCVICU\b|\bCSRU\b|\bCSICU\b|\bCTICU\b,heart surgery,
+unit,coronary|cardiac|cardiology|\bCCU\b,heart,
+unit,medical/surgical|med-surg,medical and surgical,
+unit,surg|\bSICU\b,surgical,
+unit,medic|\bMICU\b,medical,
+unit,^INCV$|^CWCVC?$,COVID-19,SICdb documentation
+unit,^CWIN$|^INBD$|^INIC$|^INID$,medical and surgical,"SICdb: mostly patients after an operation, and some medical ones (documentation)"
+surgery,^(operation|heart operation|operation within 4 hours of admission|sent to the operating room|received from the operating room|planned operation|unplanned operation)$,operation,
+surgery,^surgical service$,surgical service,"Under the care of surgeons, with no operation on record"
+urgency,^planned operation$,planned operation,
+urgency,^unplanned operation$,unplanned operation,
+urgency,^planned admission$,planned admission,
+urgency,^unplanned admission$,unplanned admission,

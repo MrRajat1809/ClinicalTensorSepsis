@@ -1,0 +1,183 @@
+{
+  "memory": "1GB",
+  "protocol": "This stage splits the patients, trains a model in every database that warns of sepsis, and applies it to the test patients of each. It then turns its risks into alarms and judges the same alarms by each definition of sepsis.",
+  "databases": {
+    "value": ["mimiciv", "mimic3-carevue", "eicu-crd", "sicdb"],
+    "reason": "A model is trained in each of them and moved to the other three. HiRID records neither cultures nor diagnoses, so only the starting scores can be compared there, and stage 10 does this."
+  },
+  "splits": {
+    "by": {
+      "value": "patient",
+      "reason": "Stays of one patient look alike, so a patient in both the training and the test part flatters a model. A hash of the patient gives the same split to anyone with the data, and no list of patients has to leave the machine of the data holder."
+    },
+    "seeds": {
+      "value": [0, 1, 2, 3, 4],
+      "reason": "Five splits, as in Rockenschaub 2024. The first one chooses the settings of the models."
+    },
+    "shares": {
+      "value": {"training": 0.64, "validation": 0.16, "test": 0.2},
+      "reason": "Rockenschaub 2024: 80% for development, of which 80% for training, and 20% for the test."
+    }
+  },
+  "settings": {
+    "main": {
+      "value": ["best available", "SOFA", "zero"],
+      "reason": "The main definition of stage 06. The models are trained on it."
+    },
+    "horizon_minutes": {
+      "value": 360,
+      "reason": "Rockenschaub 2024 and YAIB (van de Water 2024): sepsis within the next 6 hours."
+    },
+    "first_hour": {
+      "value": 6,
+      "reason": "Rockenschaub 2024 and YAIB score from hour 6, and stage 03 asks for at least 6 hours. With the main definition, 65 to 77% of the septic stays meet the criteria within 6 hours of admission, so the models are about sepsis later in the stay."
+    },
+    "last_hour": {
+      "value": 168,
+      "reason": "Rockenschaub 2024: up to day 7."
+    },
+    "never_measured_hours": {
+      "value": 168,
+      "reason": "Hours since a measurement that never happened: the longest a stay is scored. Longer gaps are cut to it, so the two cannot be told apart, and the number of readings in the last 24 hours shows the rest."
+    },
+    "look_back_steps": {
+      "value": 24,
+      "reason": "The lowest, highest and number of readings of the last 24 hours, as in the features of Rockenschaub 2024 and YAIB."
+    },
+    "last_step": {
+      "value": 168,
+      "reason": "Inputs are made up to the last hour that is scored."
+    }
+  },
+  "fixed": {
+    "hours after sepsis begins": {
+      "value": "not scored",
+      "reason": "A patient who already has sepsis leaves nothing to predict."
+    },
+    "hospitals without a stay with sepsis": {
+      "value": "kept",
+      "reason": "A hospital without a single septic stay may have recorded nothing that a rule needs. That is a finding about the hospital and no reason to drop its patients."
+    },
+    "inputs of the models": {
+      "value": "measurements only",
+      "reason": "Treatments show what the staff thought, and Rockenschaub 2024 used none."
+    }
+  },
+  "models": {
+    "kinds": ["logistic", "boosting"],
+    "primary": "boosting",
+    "primary_reason": "YAIB found gradient boosting among the strongest models for sepsis. Logistic regression is reported beside it.",
+    "kind_reason": "Gradient boosting on histograms, after LightGBM (Ke 2017), as in scikit-learn's HistGradientBoostingClassifier. Logistic regression with an L2 penalty is the plain baseline of Rockenschaub 2024 and YAIB.",
+    "draws": 10,
+    "draw_seed": 0,
+    "draws_reason": "Rockenschaub 2024: 10 random draws of settings per model, chosen on the validation part of the first split and then kept.",
+    "space": {
+      "logistic": {
+        "C": {"low": 0.0001, "high": 10}
+      },
+      "boosting": {
+        "learning_rate": {"low": 0.02, "high": 0.3},
+        "max_leaf_nodes": [15, 31, 63],
+        "min_samples_leaf": [20, 50, 100, 200],
+        "l2_regularization": {"low": 0.001, "high": 10},
+        "max_iter": [100, 200, 400]
+      }
+    },
+    "other_steps_per_stay": 20,
+    "other_steps_reason": "Limits the size of the training data. Every positive step and up to 20 other steps per training stay, weighted back to their true share.",
+    "most_rows": 600000,
+    "most_rows_reason": "Limits the size of the training data of eICU, the largest database. Where a database would give more rows than this, every stay gives the same smaller number of other steps, still weighted back to their true share. The validation rows that choose the settings and recalibrate the risk are drawn the same way.",
+    "logistic_clip": [0.001, 0.999],
+    "logistic_clip_reason": "Inputs of the linear model are cut to the 0.1st and 99.9th percentile of the training rows, so that one wild value does not decide it. Trees are not moved by it."
+  },
+  "bootstrap": {
+    "samples": 1000,
+    "by_database": {"mimiciv": "patient", "mimic3-carevue": "patient", "eicu-crd": "hospital", "sicdb": "patient"},
+    "level": 0.95,
+    "reason": "1,000 draws of test patients in each split, pooled over the splits. Results on the same stays share their draws, so their differences are paired. eICU is drawn by hospital, as its hospitals differ (stage 08)."
+  },
+  "alarms": {
+    "right_within_hours": {
+      "value": 24,
+      "reason": "An alarm is right if sepsis begins within the next 24 hours. One that sounds days before says little about the sepsis that comes."
+    },
+    "caught": {
+      "value": 0.8,
+      "reason": "The threshold of a model is the highest risk that this share of the septic validation stays reach before sepsis begins."
+    },
+    "news2_points": {
+      "value": 5,
+      "reason": "Royal College of Physicians 2017: 5 points call for an urgent review by a clinician."
+    },
+    "quiet_hours": {
+      "value": 6,
+      "reason": "Where alarms repeat, the next one can sound this many hours after the last. Everywhere else only the first alarm of a stay counts, because it is the one that tells the staff something new."
+    },
+    "other_conditions": {
+      "value": {"caught": [0.6, 0.7, 0.9], "news2_points": [7], "right_within_hours": [12, 48]},
+      "reason": "The same alarms are judged again with other thresholds and time limits. NEWS2 calls 7 points an emergency."
+    }
+  },
+  "triage": {
+    "inputs": ["age", "sex", "unit"],
+    "reason": "Seymour 2016 judged the criteria by how much they add to a model of death in the hospital among the infected; here with fewer variables, fitted on the training stays and judged on the test stays. Never used to choose the main definition (Gadrey 2020)."
+  },
+  "carried_rules": {
+    "as CareVue": {
+      "rule_of": "mimic3-carevue",
+      "applied_in": ["mimiciv"],
+      "view": "everything",
+      "evidence": ["culture"],
+      "cut_to_dates": true,
+      "reason": "The strictest rule of CareVue: a culture with an antibiotic, where the antibiotics are known only by date (0 of 10,398 orders of its demo have a time). Its cultures have times, so they keep theirs. On MIMIC-IV this finds 99.2% of the infections of the rule with times, and 96.4% of what it finds are such infections (stage 04)."
+    },
+    "as eICU": {
+      "rule_of": "eicu-crd",
+      "applied_in": ["mimiciv", "mimic3-carevue"],
+      "view": "intensive care only",
+      "evidence": ["culture", "diagnosis"],
+      "reason": "The strictest rule of eICU without its third kind of evidence, an antibiotic that the ICU team called a treatment, which no other database records (11.1% of the infections of eICU, stage 04). eICU shows only the antibiotics of the ICU, so the record is cut to it. The diagnoses of MIMIC are discharge codes without a time, so they pair with any antibiotic of the stay, where those of eICU were entered during it."
+    },
+    "common": {
+      "rule_of": "sicdb",
+      "applied_in": ["mimiciv", "mimic3-carevue", "eicu-crd"],
+      "reason": "The rule of SICdb is an antibiotic course alone, and its record is mostly that of the ICU: that is the common rule, by which the package labels every database. In SICdb itself its own rule finds 54.6% and the common rule 51.5% (stage 04)."
+    },
+    "common by date": {
+      "applied_in": ["mimiciv"],
+      "view": "intensive care only",
+      "evidence": ["course"],
+      "cut_to_dates": true,
+      "reason": "Not the rule of another database but a control: the common rule with the antibiotics of MIMIC-IV known only by date, as all of those of CareVue are. On the same patients it shows what dates alone do to a label. On the demo they raised the share of the septic stays whose sepsis begins from hour 6 on from 32% to 49%: an antibiotic of the first hours gets a time drawn across its day, so sepsis present at admission seems to begin later. CareVue has 51% on the full data, MIMIC-IV 32%."
+    }
+  },
+  "dates_control": {
+    "reason": "Under the common rule every antibiotic of CareVue is known only by date, which can make a label easier to predict. This control measures by how much. MIMIC-IV is also labeled by the common rule with its antibiotics cut to dates (\"common by date\"). One model is trained on each of the two labels, and both are tested on the same test patients of each split, with shared draws, so the difference is that of the dates alone.",
+    "database": {
+      "value": "mimiciv",
+      "reason": "The same hospital as CareVue, ten years on, with its antibiotics to the minute."
+    },
+    "with_times": {
+      "value": ["common", "SOFA", "zero"],
+      "reason": "ICU antibiotics alone, with their times."
+    },
+    "by_date": {
+      "value": ["common by date", "SOFA", "zero"],
+      "reason": "The same, with the antibiotics by date."
+    }
+  },
+  "patient_groups": {
+    "sex": ["female", "male"],
+    "age": {"under 65": [0, 65], "65 to 79": [65, 80], "80 or older": [80, 1000]},
+    "differences": [["sex", "female", "male"], ["age", "80 or older", "under 65"]],
+    "reason": "TRIPOD+AI asks how a model performs in groups of patients (items 12e, 14 and 23a). Sex as recorded. Three age groups, as finer ones would leave few outcomes in CareVue and SICdb. Ages of 90 or more are masked and belong to the oldest group."
+  },
+  "checks": {
+    "cut_stays": 3000,
+    "shuffled_auroc_within": 0.05,
+    "minimum_test_stays": 100,
+    "clock_warn": 0.01,
+    "clock_fail": 0.05,
+    "clock_reason": "A label that the time of day tells by itself was put at that time by a rule, such as a date read as its noon, and a model learns the rule, not the patient. WARN from 0.01 AUROC, about the spread between runs that YAIB reports for sepsis models; FAIL from 0.05. Sepsis also follows the hours at which blood is drawn, so a small gain is expected anywhere."
+  }
+}

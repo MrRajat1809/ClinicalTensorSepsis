@@ -1,0 +1,92 @@
+concept,table,item,match,unit,label,other_unit,refuse_unit,note
+heart_rate,chartevents,211,exact,/min,Heart Rate,,,
+respiratory_rate,chartevents,618,exact,/min,Respiratory Rate,,,
+respiratory_rate,chartevents,615,exact,/min,Resp Rate (Total),,,Measured by the ventilator
+temperature,chartevents,678,exact,°F,Temperature F,,,
+temperature,chartevents,676,exact,°C,Temperature C,,,
+,chartevents,677,exact,,Temperature C (calc),,,Left out: calculated from item 678
+,chartevents,679,exact,,Temperature F (calc),,,Left out: calculated from item 676
+spo2,chartevents,646,exact,%,SpO2,,,
+systolic_pressure,chartevents,51,exact,mmHg,Arterial BP [Systolic],,,
+systolic_pressure,chartevents,455,exact,mmHg,NBP [Systolic],,,
+diastolic_pressure,chartevents,8368,exact,mmHg,Arterial BP [Diastolic],,,
+diastolic_pressure,chartevents,8441,exact,mmHg,NBP [Diastolic],,,
+mean_pressure,chartevents,52,exact,mmHg,Arterial BP Mean,,,
+mean_pressure,chartevents,456,exact,mmHg,NBP Mean,,,
+gcs_eye,chartevents,184,exact,points,Eye Opening,,,
+gcs_verbal,chartevents,723,exact,points,Verbal Response,,,"Charted as ""1.0 ET/Trach"" when a breathing tube prevents speech; the text is kept"
+gcs_motor,chartevents,454,exact,points,Motor Response,,,
+gcs_total,chartevents,198,exact,points,GCS Total,,,
+riker_sas,chartevents,1337,exact,points,Riker-SAS Scale,,,"Recorded in words, which texts.csv turns into the published points"
+fio2,chartevents,190,exact,fraction,FiO2 Set,,,"The source labels the unit ""torr"", but the values are fractions"
+fio2,chartevents,189,exact,fraction,FiO2 (Analyzed),,,"The source labels the unit ""torr"", but the values are fractions"
+fio2,chartevents,3420,exact,%,FIO2,,,
+oxygen_flow,chartevents,470,exact,L/min,O2 Flow (lpm),,,
+oxygen_flow,chartevents,471,exact,L/min,O2 Flow (lpm) #2,,,
+peep,chartevents,506,exact,cmH2O,PEEP Set,,,
+peep,chartevents,505,exact,cmH2O,PEEP,,,
+oxygen_device,chartevents,467,exact,,O2 Delivery Device,,,
+oxygen_device,chartevents,468,exact,,O2 Delivery Device#2,,,
+ventilator_mode,chartevents,720,exact,,Ventilator Mode,,,
+weight,chartevents,762,exact,kg,Admit Wt,,,
+weight,chartevents,763,exact,kg,Daily Weight,,,
+height,chartevents,920,exact,in,Admit Ht,,,
+,chartevents,580,exact,,Previous Weight,,,Left out: repeats an earlier weight
+,chartevents,581,exact,,Previous WeightF,,,Left out: repeats an earlier weight
+,chartevents,3580,exact,,Present Weight  (kg),,,"Left out: charted with ounces and birth weight, so for newborns"
+,chartevents,791,exact,,Creatinine (0-1.3),,,Left out: the same result is in labevents
+,chartevents,779,exact,,Arterial PaO2,,,Left out: the same result is in labevents
+pao2,labevents,50821:ART,exact,mmHg,pO2,,,The blood gas row of the same sample says the blood was arterial
+po2_not_arterial,labevents,50821:VEN,exact,mmHg,pO2,,,
+po2_not_arterial,labevents,50821:MIX,exact,mmHg,pO2,,,
+po2_unspecified,labevents,50821:,exact,mmHg,pO2,,,No row of the sample names the kind of blood; not assumed to be arterial
+fio2,labevents,50816,exact,%,Oxygen,,,FiO2 entered with the blood gas
+ph,labevents,50820:ART,exact,units,pH,,,The blood gas row of the same sample says the blood was arterial
+ph,labevents,50820:,exact,units,pH,,,No row of the sample names the kind of blood
+,labevents,50820:VEN,exact,,pH,,,Left out: venous blood is more acid than arterial blood
+,labevents,50820:MIX,exact,,pH,,,Left out: venous blood is more acid than arterial blood
+lactate,labevents,50813,exact,mmol/L,Lactate,,,
+creatinine,labevents,50912,exact,mg/dL,Creatinine,,,
+bilirubin,labevents,50885,exact,mg/dL,"Bilirubin, Total",,,
+platelets,labevents,51265,exact,K/uL,Platelet Count,,,
+white_cells,labevents,51301,exact,K/uL,White Blood Cells,,,
+hemoglobin,labevents,51222,exact,g/dL,Hemoglobin,,,
+sodium,labevents,50983,exact,mEq/L,Sodium,,,
+potassium,labevents,50971,exact,mEq/L,Potassium,,,
+bicarbonate,labevents,50882,exact,mEq/L,Bicarbonate,,,
+urea_nitrogen,labevents,51006,exact,mg/dL,Urea Nitrogen,,,
+glucose,labevents,50931,exact,mg/dL,Glucose,,,
+albumin,labevents,50862,exact,g/dL,Albumin,,,
+inr,labevents,51237,exact,ratio,INR(PT),,,
+crp,labevents,50889,exact,mg/L,C-Reactive Protein,mg/dL,,"The source writes mg/L on some rows and mg/dL on others, so each row is converted from its own unit"
+urine,outputevents,40055,exact,mL,Urine Out Foley,,,
+urine,outputevents,40069,exact,mL,Urine Out Void,,,
+urine,outputevents,43175,exact,mL,Urine .,,,
+urine,outputevents,40094,exact,mL,Urine Out Condom Cath,,,
+urine,outputevents,40085,exact,mL,Urine Out Incontinent,,,
+urine,outputevents,40428,exact,mL,Urine Out Straight Cath,,,
+urine,outputevents,40715,exact,mL,Urine Out Suprapubic,,,
+urine,outputevents,40473,exact,mL,Urine Out IleoConduit,,,
+urine,outputevents,40405,exact,mL,Urine Out Other,,,
+urine,outputevents,40057,exact,mL,Urine Out Rt Nephrostomy,,,
+urine,outputevents,40056,exact,mL,Urine Out Lt Nephrostomy,,,
+urine_operating_room,outputevents,40061,exact,mL,OR Out OR Urine,,,"A total for the whole operation, charted at one time"
+urine_operating_room,outputevents,40065,exact,mL,OR Out PACU Urine,,,"A total for the recovery room, charted at one time"
+urine_operating_room,outputevents,40288,exact,mL,PACU Out PACU Urine,,,"A total for the recovery room, charted at one time"
+,outputevents,43171,exact,,URINE CC/KG/HR,,,Left out: a rate calculated from the volumes above
+,outputevents,43373,exact,,urine cc/kg/hr,,,Left out: a rate calculated from the volumes above
+ventilator_mode,chartevents,68,exact,,BIPAP-Mode,,,
+artificial_airway,chartevents,40,exact,,Airway Type,,,
+artificial_airway,chartevents,692,exact,,Tracheostomy Type,,,
+renal_replacement_charted,chartevents,152,exact,,Dialysis Type,,,
+renal_replacement_charted,chartevents,146,exact,,Dialysate Flow ml/hr,,,
+renal_replacement_charted,outputevents,40286,exact,,Ultrafiltrate Ultrafiltrate,,,
+renal_replacement_charted,outputevents,40386,exact,,hemodialysis,,,
+renal_replacement_charted,outputevents,40624,exact,,dialysis,,,
+renal_replacement_charted,outputevents,40881,exact,,Hemodialysis,,,
+renal_replacement_charted,outputevents,40426,exact,,dialysis out,,,
+renal_replacement_charted,outputevents,41527,exact,,HEMODIALYSIS,,,
+heart_pump_charted,chartevents,225,exact,,IABP setting,,,
+heart_pump_charted,chartevents,224,exact,,IABP Mean,,,
+heart_pump_charted,chartevents,429,exact,,LVAD Flow LPM,,,
+heart_pump_charted,chartevents,600,exact,,RVAD Flow LPM,,,

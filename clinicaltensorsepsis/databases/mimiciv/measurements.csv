@@ -1,0 +1,103 @@
+concept,table,item,match,unit,label,other_unit,refuse_unit,note
+heart_rate,chartevents,220045,exact,/min,Heart Rate,,,
+respiratory_rate,chartevents,220210,exact,/min,Respiratory Rate,,,
+respiratory_rate,chartevents,224690,exact,/min,Respiratory Rate (Total),,,Measured by the ventilator
+temperature,chartevents,223761,exact,°F,Temperature Fahrenheit,,,
+temperature,chartevents,223762,exact,°C,Temperature Celsius,,,
+spo2,chartevents,220277,exact,%,O2 saturation pulseoxymetry,,,
+systolic_pressure,chartevents,220050,exact,mmHg,Arterial Blood Pressure systolic,,,
+systolic_pressure,chartevents,225309,exact,mmHg,ART BP Systolic,,,
+systolic_pressure,chartevents,220179,exact,mmHg,Non Invasive Blood Pressure systolic,,,
+diastolic_pressure,chartevents,220051,exact,mmHg,Arterial Blood Pressure diastolic,,,
+diastolic_pressure,chartevents,225310,exact,mmHg,ART BP Diastolic,,,
+diastolic_pressure,chartevents,220180,exact,mmHg,Non Invasive Blood Pressure diastolic,,,
+mean_pressure,chartevents,220052,exact,mmHg,Arterial Blood Pressure mean,,,
+mean_pressure,chartevents,225312,exact,mmHg,ART BP Mean,,,
+mean_pressure,chartevents,220181,exact,mmHg,Non Invasive Blood Pressure mean,,,
+gcs_eye,chartevents,220739,exact,points,GCS - Eye Opening,,,
+gcs_verbal,chartevents,223900,exact,points,GCS - Verbal Response,,,"Charted as 1 with ""No Response-ETT"" when a breathing tube prevents speech; the text is kept"
+gcs_motor,chartevents,223901,exact,points,GCS - Motor Response,,,
+rass,chartevents,228096,exact,points,Richmond-RAS Scale,,,
+riker_sas,chartevents,223753,exact,points,Riker-SAS Scale,,,
+fio2,chartevents,223835,exact,%,Inspired O2 Fraction,,,
+oxygen_flow,chartevents,223834,exact,L/min,O2 Flow,,,
+oxygen_flow,chartevents,227287,exact,L/min,O2 Flow (additional cannula),,,
+oxygen_flow,chartevents,227582,exact,L/min,BiPap O2 Flow,,,
+peep,chartevents,220339,exact,cmH2O,PEEP set,,,
+oxygen_device,chartevents,226732,exact,,O2 Delivery Device(s),,,
+ventilator_mode,chartevents,223849,exact,,Ventilator Mode,,,
+ventilator_mode,chartevents,229314,exact,,Ventilator Mode (Hamilton),,,
+weight,chartevents,226512,exact,kg,Admission Weight (Kg),,,
+weight,chartevents,226531,exact,lb,Admission Weight (lbs.),,,
+weight,chartevents,224639,exact,kg,Daily Weight,,,
+height,chartevents,226730,exact,cm,Height (cm),,,
+height,chartevents,226707,exact,in,Height,,,
+,chartevents,220615,exact,,Creatinine (serum),,,"Left out: the same result is in labevents, with the time the sample was drawn"
+,chartevents,227457,exact,,Platelet Count,,,Left out: the same result is in labevents
+,chartevents,225690,exact,,Total Bilirubin,,,Left out: the same result is in labevents
+,chartevents,220224,exact,,Arterial O2 pressure,,,Left out: the same result is in labevents
+,chartevents,225668,exact,,Lactic Acid,,,Left out: the same result is in labevents
+,chartevents,220227,exact,,Arterial O2 Saturation,,,"Left out: a blood gas result, not pulse oximetry"
+pao2,labevents,50821:ART,exact,mmHg,pO2,,,The blood gas row of the same sample says the blood was arterial
+po2_not_arterial,labevents,50821:VEN,exact,mmHg,pO2,,,
+po2_not_arterial,labevents,50821:MIX,exact,mmHg,pO2,,,
+po2_not_arterial,labevents,50821:CENTRAL VENOUS,exact,mmHg,pO2,,,
+po2_unspecified,labevents,50821:,exact,mmHg,pO2,,,No row of the sample names the kind of blood; not assumed to be arterial
+fio2,labevents,50816,exact,%,Oxygen,,,FiO2 entered with the blood gas
+ph,labevents,50820:ART,exact,units,pH,,,The blood gas row of the same sample says the blood was arterial
+ph,labevents,50820:,exact,units,pH,,,No row of the sample names the kind of blood
+,labevents,50820:VEN,exact,,pH,,,Left out: venous blood is more acid than arterial blood
+,labevents,50820:MIX,exact,,pH,,,Left out: venous blood is more acid than arterial blood
+,labevents,50820:CENTRAL VENOUS,exact,,pH,,,Left out: venous blood is more acid than arterial blood
+lactate,labevents,50813,exact,mmol/L,Lactate,,,
+creatinine,labevents,50912,exact,mg/dL,Creatinine,,,
+bilirubin,labevents,50885,exact,mg/dL,"Bilirubin, Total",,,
+platelets,labevents,51265,exact,K/uL,Platelet Count,,,
+white_cells,labevents,51301,exact,K/uL,White Blood Cells,,,
+hemoglobin,labevents,51222,exact,g/dL,Hemoglobin,,,
+sodium,labevents,50983,exact,mEq/L,Sodium,,,
+potassium,labevents,50971,exact,mEq/L,Potassium,,,
+bicarbonate,labevents,50882,exact,mEq/L,Bicarbonate,,,
+urea_nitrogen,labevents,51006,exact,mg/dL,Urea Nitrogen,,,
+glucose,labevents,50931,exact,mg/dL,Glucose,,,
+albumin,labevents,50862,exact,g/dL,Albumin,,,
+inr,labevents,51237,exact,ratio,INR(PT),,,
+crp,labevents,50889,exact,mg/L,C-Reactive Protein,,,
+urine,outputevents,226559,exact,mL,Foley,,,
+urine,outputevents,226560,exact,mL,Void,,,
+urine,outputevents,226561,exact,mL,Condom Cath,,,
+urine,outputevents,226584,exact,mL,Ileoconduit,,,
+urine,outputevents,226563,exact,mL,Suprapubic,,,
+urine,outputevents,226564,exact,mL,R Nephrostomy,,,
+urine,outputevents,226565,exact,mL,L Nephrostomy,,,
+urine,outputevents,226567,exact,mL,Straight Cath,,,
+urine,outputevents,226557,exact,mL,R Ureteral Stent,,,
+urine,outputevents,226558,exact,mL,L Ureteral Stent,,,
+urine,outputevents,227489,exact,mL,GU Irrigant/Urine Volume Out,,,"Includes irrigation fluid, which is taken off with the next item"
+urine_irrigant_in,outputevents,227488,exact,mL,GU Irrigant Volume In,,,
+urine_operating_room,outputevents,226627,exact,mL,OR Urine,,,"A total for the whole operation, charted at one time"
+urine_operating_room,outputevents,226631,exact,mL,PACU Urine,,,"A total for the recovery room, charted at one time"
+,outputevents,226633,exact,,Pre-Admission,,,Left out: does not say that the fluid is urine
+ventilator_mode,chartevents,227577,exact,,BiPap Mode,,,
+artificial_airway,chartevents,223836,exact,,Airway Type,,,
+artificial_airway,chartevents,224832,exact,,ETT Type,,,
+artificial_airway,chartevents,224829,exact,,Trach Tube Type,,,
+renal_replacement_charted,chartevents,227290,exact,,CRRT mode,,,
+renal_replacement_charted,chartevents,226457,exact,,Ultrafiltrate Output,,,
+renal_replacement_charted,chartevents,226499,exact,,Hemodialysis Output,,,
+renal_replacement_charted,chartevents,225953,exact,,Solution (Peritoneal Dialysis),,,
+heart_pump_charted,chartevents,227980,exact,,Intra Aortic Balloon Pump Setting,,,
+heart_pump_charted,chartevents,220120,exact,,Intra Aortic Ballon Pump Setting,,,
+heart_pump_charted,chartevents,224322,exact,,IABP Mean,,,
+heart_pump_charted,chartevents,229270,exact,,Flow (ECMO),,,
+heart_pump_charted,chartevents,229277,exact,,Speed (ECMO),,,
+heart_pump_charted,chartevents,228193,exact,,Oxygenator/ECMO,,,
+heart_pump_charted,chartevents,228154,exact,,Flow Rate (Impella),,,
+heart_pump_charted,chartevents,229671,exact,,Flow Rate (Impella) (R),,,
+heart_pump_charted,chartevents,228198,exact,,Tandem Heart Flow,,,
+heart_pump_charted,chartevents,229823,exact,,Flow (VAD),,,
+heart_pump_charted,chartevents,229829,exact,,Speed (VAD),,,
+heart_pump_charted,chartevents,229255,exact,,Flow (RVAD),,,
+heart_pump_charted,chartevents,229263,exact,,Speed (RVAD),,,
+heart_pump_charted,chartevents,229254,exact,,Flow (LVAD),,,
+heart_pump_charted,chartevents,229262,exact,,Speed (LVAD),,,

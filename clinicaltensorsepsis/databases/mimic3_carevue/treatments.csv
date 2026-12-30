@@ -1,0 +1,21 @@
+concept,kind,purpose,table,item,match,label,note
+surgery,surgical service,,services,^(CSURG|NSURG|SURG|TRAUM|VSURG|ORTHO|TSURG|ENT|GU|GYN|PSURG)$,pattern,,Under the care of a surgical service from then on
+surgery,obstetric service,,services,^OBS$,pattern,,
+surgery,planned admission,,admissions,^(ELECTIVE|SURGICAL SAME DAY ADMISSION)$,pattern,,"Planned, though not always for an operation"
+surgery,unplanned admission,,admissions,EMER|URGENT|OBSERVATION,pattern,,
+,,,admissions,NEWBORN,pattern,,Left out: a birth
+,,,microbiologyevents,^MRSA|staph aureus (swab|screen|preop)|R/O VANCOMYCIN RESISTANT|carbapenemase|\bVRE\b|\bCRE\b,pattern,,"Left out: a search for carriage, not for infection"
+,,,microbiologyevents,CYTOGENETICS|NEOPLASTIC|LYMPHOCYTES|POSTMORTEM|\bHLA\b|FISH ANALYSIS|^XXX,pattern,,"Left out: not a test for infection, or taken after death"
+pathogen_test,clostridium difficile,,microbiologyevents,difficile,pattern,,
+pathogen_test,virus,,microbiologyevents,vir(al|us)|influenza|herpes|varicella|cytomegalo|\bCMV\b|\bEBV\b|\bHIV\b|\bHCV\b|\bHBV\b|hepatitis|COVID|SARS|\bDFA\b,pattern,,
+pathogen_test,blood test for an organism,,microbiologyevents,SEROLOGY|IMMUNOLOGY|ANTIBOD|TOXO|LYME|RAPID PLASMA|\bRPR\b|CRYPTOCOCCAL ANTIGEN|^Blood \(|MALARIA|parasite smear,pattern,,
+pathogen_test,antigen or gene test,,microbiologyevents,ANTIGEN|\bPCR\b|AMPLIFICATION|nucleic acid|\bDNA\b|PROBE|STREP$|Chlamydia|GONORRHOEAE,pattern,,
+culture,blood,,microbiologyevents,^(BLOOD CULTURE|Stem Cell - Blood|BLOOD BAG),pattern,,
+culture,urine,,microbiologyevents,^URINE,pattern,,
+culture,cerebrospinal fluid,,microbiologyevents,CSF|SPINAL,pattern,,
+culture,airway,,microbiologyevents,SPUTUM|BRONCH|\bBAL\b|TRACHEAL|THROAT|NASOPHAR|RESPIRATORY|\bLUNG\b,pattern,,
+culture,line tip,,microbiologyevents,CATHETER TIP,pattern,,
+culture,stool,,microbiologyevents,STOOL|FECAL|RECTAL|PINWORM,pattern,,
+culture,wound or tissue,,microbiologyevents,^(SWAB|TISSUE|ABSCESS|WOUND|BIOPSY|FOOT|FOREIGN|SKIN|BONE|NAIL|HAIR|FLUID WOUND|PROSTH)|SCRAPING,pattern,,
+culture,body fluid,,microbiologyevents,FLUID|ASPIRATE|BILE|PLEURAL|PERITONEAL|JOINT|DIALYSIS,pattern,,
+culture,other site,,microbiologyevents,\bEYE\b|CORNEA|\bEAR\b|CULTURE|ISOLATE|ANORECTAL|VAGINAL|CERVI|GENITAL|URETHR,pattern,,

@@ -1,0 +1,335 @@
+{
+  "protocol": "The organ score stage works out the original SOFA (Vincent 1996) and SOFA-2 (Ranzani 2025) for every full hour of every ICU stay. Each organ is scored on its own, from what was known at that hour about the 24 hours before it. Every score keeps the value and the source row behind it and says whether it was measured, carried forward, assumed normal, or only the least that the record allows. The points and cut-offs are those of the two papers and are written in clinicaltensorsepsis/stages/s05_organ_scores/. Everything on which the papers leave a choice is a setting here.",
+  "settings": {
+    "window_minutes": {
+      "value": 1440,
+      "reason": "Both scores take the worst value of 24 hours. Here these are the 24 hours before the hour that is scored, so a score never uses what came later."
+    },
+    "time_of_a_record": {
+      "value": "known",
+      "reason": "A laboratory result is often known an hour or more after the blood was taken. Counting it earlier would put the future into the score. Where a source does not say when it stored a value, the time of the value itself is used, except for laboratory results (see the next setting). Infusions, ventilation and dialysis count from their start, as they were seen to run, although some sources store the row only at the end."
+    },
+    "laboratory_delay_minutes": {
+      "value": {
+        "creatinine": 75,
+        "bilirubin": 75,
+        "potassium": 75,
+        "bicarbonate": 75,
+        "platelets": 45
+      },
+      "reason": "Only for CareVue and SICdb, which do not say when a result came back. These are the median waits in the open MIMIC-IV demo, which comes from the same hospital as CareVue. Blood gases take 2 minutes there, so they need no delay."
+    },
+    "carry_forward_minutes": {
+      "value": null,
+      "reason": "SOFA-2 carries the last value forward after the first day, because not measuring suggests that nothing has changed, and its supplement sets no longest time. Every measurement is carried forward on its own, as in Zhu 2026, and the worse one counts: an old creatinine is not forgotten because urine was measured since. Drugs, support and urine volumes are not carried forward, as they are about a period that is over. Lambden 2019 asks for the same in the original SOFA, but for one missing value only."
+    },
+    "gcs_under_sedation": {
+      "value": "before sedation",
+      "reason": "SOFA-2 asks for the last GCS before sedation, or 0 points where there is none. Lambden 2019 gives the same rule for the original SOFA, for which Vincent 1996 had left the question open."
+    },
+    "sedation_wears_off_minutes": {
+      "value": 1440,
+      "reason": "Lambden 2019: the GCS can be assessed from 24 hours after the end of a sedative infusion."
+    },
+    "sedation_notes": {
+      "value": [
+        "propofol",
+        "dexmedetomidine",
+        "midazolam",
+        "rocuronium",
+        "vecuronium",
+        "cisatracurium",
+        "atracurium",
+        "pancuronium"
+      ],
+      "reason": "Many eICU hospitals recorded sedation only as a note. Lorazepam and diazepam are left out, as they are mostly given as single doses or tablets. A note that names no drug is left out as well."
+    },
+    "speech_with_a_tube": {
+      "value": "taken as normal",
+      "reason": "Original SOFA only. The papers do not say what to do. A patient with a breathing tube cannot speak, so the charted 1 says nothing about the brain, and an awake patient would get 2 points for it. SOFA-2 has a rule of its own: the motor part alone."
+    },
+    "rass_in_place_of_gcs": {
+      "value": "where the source has no GCS",
+      "reason": "SICdb has no GCS but a RASS for nearly every stay. Vasilevskis 2016 found the score with RASS to agree with the one with GCS; points as in table 1 of PMC7034824. Lambden 2019 objects that RASS measures sedation. That is met in part by leaving out, as for the GCS, what was charted under sedation."
+    },
+    "delirium_drugs_count": {
+      "value": [
+        "given",
+        "recorded",
+        "ordered"
+      ],
+      "reason": "SOFA-2 gives 1 point for drug treatment of delirium. CareVue and eICU record these drugs only as orders or notes, so orders count everywhere. The drugs are haloperidol and the atypical antipsychotics named in the guideline that SOFA-2 cites. Dexmedetomidine is counted as a sedative."
+    },
+    "breathing_support": {
+      "value": {
+        "SOFA": [
+          "invasive",
+          "non-invasive",
+          "ventilator on, kind not stated",
+          "pressure support, kind not stated",
+          "tube in place",
+          "intubation"
+        ],
+        "SOFA-2": [
+          "invasive",
+          "non-invasive",
+          "ventilator on, kind not stated",
+          "pressure support, kind not stated",
+          "tube in place",
+          "intubation",
+          "high-flow oxygen"
+        ]
+      },
+      "reason": "Needed for 3 or 4 points. SOFA-2 counts high-flow oxygen by name. The original SOFA is older than that device and says only \"respiratory support\"."
+    },
+    "support_holds_minutes": {
+      "value": 720,
+      "reason": "Breathing support is charted about every 4 hours. In the open MIMIC-IV demo 95% of the gaps are under 6 hours, and 12 hours is one nursing shift."
+    },
+    "oxygen_holds_minutes": {
+      "value": 360,
+      "reason": "A PaO2 or SpO2 is read with the last FiO2 before it, never with a later one. In the open demos of MIMIC-IV and CareVue 95% of the gaps between two FiO2 are about 5 hours."
+    },
+    "lowest_pao2_fio2": {
+      "value": 45,
+      "reason": "eTable 2 of SOFA-2. A lower ratio is nearly always venous blood marked as arterial."
+    },
+    "unmarked_oxygen_pressure": {
+      "value": {
+        "use": "if it fits the oximeter",
+        "within_points": 5,
+        "within_minutes": 120
+      },
+      "reason": "Some samples come without the kind of blood: in the full data in 5% of the usable stays in MIMIC-IV, 14% in CareVue and 38% in SICdb, where nearly all of 2013 is unmarked. An arterial oxygen pressure belongs to a saturation (Severinghaus 1979). Within 5 points of the pulse oximeter in the hour before lie 88 to 96% of the samples marked as arterial, but only 3 to 16% of those known not to be arterial. Of the unmarked samples in SICdb 91% fit in 2013, but only 15 to 41% from 2017 on, so most of those are from a vein and cannot all be used. A sample is judged by the last reading of the two hours before it that was known by the time of the result, as nurses often store an hour later. The report of this stage shows how well the rule does."
+    },
+    "spo2_in_place_of_pao2": {
+      "value": {
+        "SOFA": false,
+        "SOFA-2": true
+      },
+      "reason": "SOFA-2 uses SpO2 where there is no PaO2/FiO2 and the SpO2 is below 98%. The original SOFA has no such rule, and Lambden 2019 finds too little evidence for one."
+    },
+    "mean_pressure_limits": {
+      "value": [
+        15,
+        199
+      ],
+      "reason": "eTable 2 of SOFA-2. Outside these limits the line or the cuff is at fault."
+    },
+    "infusion_lasts_minutes": {
+      "value": 60,
+      "reason": "Both scores count a vasopressor only if it was given for at least 1 hour. A dose therefore counts from the moment the drug has been running for an hour, as before that nobody could know."
+    },
+    "infusion_pause_minutes": {
+      "value": 60,
+      "reason": "A shorter pause, for a new syringe or between two entries in the chart, does not start a new infusion. Scores are given by the hour, and CareVue and eICU charted the rate about once an hour."
+    },
+    "norepinephrine_dose_factor": {
+      "value": 1,
+      "reason": "Stage 02 already gives the dose of the base, which SOFA-2 asks for. No database says that its doses are those of the base, so this factor is there to show what it would change if they were not."
+    },
+    "other_vasopressors_in_sofa": {
+      "value": "not counted",
+      "reason": "Vincent 1996 gives points only for dopamine, dobutamine, epinephrine and norepinephrine. SOFA-2 counts every vasopressor and inotrope."
+    },
+    "urine_gap_minutes": {
+      "value": 720,
+      "reason": "A longer gap means that urine was not being measured, not that there was none. In the eICU demo 95% of the gaps are under 12 hours, in MIMIC-IV under 4."
+    },
+    "renal_replacement_scores_4": {
+      "value": {
+        "SOFA": false,
+        "SOFA-2": true
+      },
+      "reason": "SOFA-2 gives 4 points for renal replacement. Vincent 1996 does not mention it, and Lambden 2019 leaves it open."
+    },
+    "dialysis_lasts_minutes": {
+      "value": 4320,
+      "reason": "SOFA-2 gives 4 points also on the days between sessions, until dialysis is ended for good. That cannot be known at the time. Dialysis three times a week leaves at most 3 days from one session to the next."
+    }
+  },
+  "comparisons": {
+    "sample_stays": 4000,
+    "cut_stays": 1500,
+    "variants": [
+      {
+        "name": "Values count from when they were measured",
+        "settings": {
+          "time_of_a_record": "happened"
+        }
+      },
+      {
+        "name": "Laboratory results known at once",
+        "settings": {
+          "laboratory_delay_minutes": {}
+        },
+        "databases": [
+          "mimic3-carevue",
+          "sicdb"
+        ]
+      },
+      {
+        "name": "GCS as charted under sedation",
+        "settings": {
+          "gcs_under_sedation": "as charted"
+        }
+      },
+      {
+        "name": "Highest GCS of the day under sedation",
+        "settings": {
+          "gcs_under_sedation": "highest of the day under sedation"
+        }
+      },
+      {
+        "name": "Sedation over as soon as the infusion ends",
+        "settings": {
+          "sedation_wears_off_minutes": 0
+        }
+      },
+      {
+        "name": "Sedation over after 6 hours",
+        "settings": {
+          "sedation_wears_off_minutes": 360
+        }
+      },
+      {
+        "name": "Speech with a tube as charted",
+        "settings": {
+          "speech_with_a_tube": "as charted"
+        }
+      },
+      {
+        "name": "RASS never used",
+        "settings": {
+          "rass_in_place_of_gcs": "never"
+        },
+        "databases": [
+          "sicdb"
+        ]
+      },
+      {
+        "name": "Orders of delirium drugs do not count",
+        "settings": {
+          "delirium_drugs_count": [
+            "given",
+            "recorded"
+          ]
+        }
+      },
+      {
+        "name": "SpO2 never used",
+        "settings": {
+          "spo2_in_place_of_pao2": {
+            "SOFA": false,
+            "SOFA-2": false
+          }
+        }
+      },
+      {
+        "name": "High-flow oxygen is support in the original SOFA",
+        "settings": {
+          "breathing_support": {
+            "SOFA": [
+              "invasive",
+              "non-invasive",
+              "ventilator on, kind not stated",
+              "pressure support, kind not stated",
+              "tube in place",
+              "intubation",
+              "high-flow oxygen"
+            ],
+            "SOFA-2": [
+              "invasive",
+              "non-invasive",
+              "ventilator on, kind not stated",
+              "pressure support, kind not stated",
+              "tube in place",
+              "intubation",
+              "high-flow oxygen"
+            ]
+          }
+        }
+      },
+      {
+        "name": "Oxygen pressure in blood of an unknown kind never used",
+        "settings": {
+          "unmarked_oxygen_pressure": {
+            "use": "never",
+            "within_points": 5,
+            "within_minutes": 120
+          }
+        },
+        "databases": [
+          "mimiciv",
+          "mimic3-carevue",
+          "sicdb"
+        ]
+      },
+      {
+        "name": "Oxygen pressure in blood of an unknown kind always used",
+        "settings": {
+          "unmarked_oxygen_pressure": {
+            "use": "always",
+            "within_points": 5,
+            "within_minutes": 120
+          }
+        },
+        "databases": [
+          "mimiciv",
+          "mimic3-carevue",
+          "sicdb"
+        ]
+      },
+      {
+        "name": "Norepinephrine halved, as if written as the salt",
+        "settings": {
+          "norepinephrine_dose_factor": 0.5
+        }
+      },
+      {
+        "name": "Every vasopressor counts in the original SOFA",
+        "settings": {
+          "other_vasopressors_in_sofa": "as norepinephrine"
+        }
+      },
+      {
+        "name": "Renal replacement scores 4 in the original SOFA",
+        "settings": {
+          "renal_replacement_scores_4": {
+            "SOFA": true,
+            "SOFA-2": true
+          }
+        }
+      },
+      {
+        "name": "Dialysis counts only for 24 hours",
+        "settings": {
+          "dialysis_lasts_minutes": 1440
+        }
+      },
+      {
+        "name": "Nothing carried forward beyond 48 hours",
+        "settings": {
+          "carry_forward_minutes": 2880
+        }
+      }
+    ]
+  },
+  "checks": {
+    "minimum_stays": 1000,
+    "never_recorded_warning": 0.25,
+    "open_hours_warning": 0.1,
+    "accuracy_band": [
+      0.65,
+      0.9
+    ],
+    "recorded_score_correlation": 0.6,
+    "recorded_ratio_agreement": 0.9,
+    "arterial_samples_fit_least": 0.8,
+    "other_samples_fit_most": 0.25
+  },
+  "medians_in_report": {
+    "demo": true,
+    "full": false
+  }
+}

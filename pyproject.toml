@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clinicaltensorsepsis"
+description = "A harmonized multi-cohort temporal resource for Sepsis-3 research, built from databases the user is approved to use"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Priyanshu Kumar" }]
+dependencies = ["duckdb>=1.1.3,<2", "numpy>=1.26.4,<3", "pandas>=2.2.2,<4"]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+paper = ["scikit-learn>=1.5.2,<2", "scipy>=1.13.1,<2", "joblib>=1.4.2,<2", "threadpoolctl>=3.6,<4"]
+test = ["clinicaltensorsepsis[paper]", "pyarrow>=16.1", "pytest>=8.3.4"]
+
+[project.urls]
+Documentation = "https://mrrajat1809.github.io/ClinicalTensorSepsis/"
+Source = "https://github.com/MrRajat1809/ClinicalTensorSepsis"
+
+[project.scripts]
+cts = "clinicaltensorsepsis.cts_command:main"
+
+[tool.setuptools.packages.find]
+include = ["clinicaltensorsepsis*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.csv", "*.json", "*.md"]
+
+[tool.setuptools.dynamic]
+version = { attr = "clinicaltensorsepsis.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.black]
+line-length = 116
+target-version = ["py310"]
+preview = true
+enable-unstable-feature = ["string_processing", "multiline_string_handling"]

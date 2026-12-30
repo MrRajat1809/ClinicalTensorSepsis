@@ -1,0 +1,65 @@
+{
+  "protocol": "The temporal series stage turns the events of stage 02 into one row per ICU stay and hour. A row holds what became known in the hour that ended then, and nothing later. Beside every value stand the number of readings behind it and the minute of the newest reading so far, so that nobody has to guess what was measured. Nothing is filled in. Filling, and anything that learns from data, happens when the series are loaded, and learns from the training patients only.",
+  "settings": {
+    "grid_minutes": {
+      "value": 60,
+      "reason": "The scores of stage 05 are hourly, and so are the series of YAIB (van de Water, ICLR 2024) and of Zhu 2026. SICdb gives its bedside values as averages of an hour, so a finer grid would add nothing there."
+    },
+    "time_of_a_record": {
+      "value": "known",
+      "reason": "The same rule as in stage 05. A value goes into the hour in which it was stored, because nobody could have used it before. Most published series use the time of the measurement, which puts laboratory results an hour or more too early."
+    },
+    "laboratory_delay_minutes": {
+      "value": {"creatinine": 75, "bilirubin": 75, "potassium": 75, "bicarbonate": 75, "sodium": 75, "urea_nitrogen": 75, "glucose": 75, "albumin": 90, "inr": 60, "crp": 170, "procalcitonin": 170, "platelets": 45, "white_cells": 45, "hemoglobin": 45},
+      "reason": "Only for CareVue and SICdb, which do not say when a result came back. These are the median waits in the open MIMIC-IV demo, which comes from the same hospital as CareVue, and the first four and the platelets are those of stage 05. The demo has only 17 CRP values and no procalcitonin, which is given the same time as CRP. Blood gases and lactate take 2 to 3 minutes there, so they need no delay."
+    },
+    "unmarked_oxygen_pressure": {
+      "value": {"use": "if it fits the oximeter", "within_points": 5, "within_minutes": 120},
+      "reason": "The same rule as in stage 05, where the numbers behind it are. A sample that does not fit is most likely from a vein, and is left out."
+    },
+    "features": {
+      "value": {
+        "vital signs": {"combine": "median", "look_back_minutes": 0, "names": ["heart_rate", "respiratory_rate", "temperature", "spo2", "systolic_pressure", "diastolic_pressure", "mean_pressure"]},
+        "consciousness": {"combine": "newest", "look_back_minutes": 0, "names": ["gcs_eye", "gcs_verbal", "gcs_motor", "gcs_total", "rass", "riker_sas"]},
+        "breathing": {"combine": "newest", "look_back_minutes": 0, "names": ["fio2", "oxygen_flow", "peep", "pao2"]},
+        "laboratory": {"combine": "newest", "look_back_minutes": 1440, "names": ["ph", "lactate", "creatinine", "bilirubin", "platelets", "white_cells", "hemoglobin", "sodium", "potassium", "bicarbonate", "urea_nitrogen", "glucose", "albumin", "inr", "crp", "procalcitonin"]},
+        "body size": {"combine": "newest", "look_back_minutes": 43200, "names": ["weight", "height"]},
+        "urine": {"combine": "sum", "look_back_minutes": 0, "names": ["urine"]}
+      },
+      "reason": "Everything stage 02 extracts as a number, except what only checks our own work. Vital signs are read often, and one false reading moves a median least. The others are read once an hour or less, so the newest one is the state of the patient. Laboratory results count from 24 hours before admission, as in stage 05. Bedside readings from before admission are left out, as they are often from an operation."
+    },
+    "note_holds_minutes": {
+      "value": 720,
+      "reason": "Where a source only notes from time to time that a treatment is in use, a note holds until the next one, but no longer than this. The same time as for breathing support in stage 05: 12 hours is one nursing shift."
+    }
+  },
+  "fixed": {
+    "time zero": {
+      "value": "ICU admission",
+      "reason": "ICU admission is known at once. The start of an infection or of sepsis is known only later, sometimes days later, so a series lined up by it already tells that the patient has it."
+    },
+    "the last hour": {
+      "value": "the last full hour of the ICU stay",
+      "reason": "How much of the series a task may use is decided where the task is defined."
+    },
+    "a total of the coma scale that was not charted": {
+      "value": "the sum of its parts",
+      "reason": "MIMIC-IV records only the three parts, and eICU often both. Without this, the total would be missing in one database and not in the others. A patient with a breathing tube has a verbal part of 1, as charted."
+    },
+    "treatments": {
+      "value": "columns of their own",
+      "reason": "They show how ill the staff think the patient is, which can be what a study wants or what it must avoid. As separate columns they can be left out, so that a model is given the measurements alone."
+    }
+  },
+  "comparisons": {
+    "sample_stays": 4000,
+    "cut_stays": 3000
+  },
+  "checks": {
+    "minimum_stays": 1000,
+    "expected": ["heart_rate", "respiratory_rate", "temperature", "spo2", "systolic_pressure", "mean_pressure", "creatinine", "platelets", "white_cells", "hemoglobin", "sodium", "potassium"],
+    "never_measured_warning": 0.25,
+    "heart_rate_hours_warning": 0.8
+  },
+  "medians_in_report": {"demo": true, "full": false}
+}

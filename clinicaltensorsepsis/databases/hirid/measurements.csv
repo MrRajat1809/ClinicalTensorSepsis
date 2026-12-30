@@ -1,0 +1,69 @@
+concept,table,item,match,unit,label,other_unit,refuse_unit,note
+heart_rate,observation_tables,200,exact,/min,Heart rate,,,
+respiratory_rate,observation_tables,300,exact,/min,Respiratory rate,,,
+respiratory_rate,observation_tables,310,exact,/min,Respiratory rate,,,
+respiratory_rate,observation_tables,5685,exact,/min,Respiratory rate,,,
+temperature,observation_tables,410,exact,°C,Core body temperature,,,
+temperature,observation_tables,7100,exact,°C,Rectal temperature,,,
+temperature,observation_tables,400,exact,°C,Axillary temperature,,,
+spo2,observation_tables,4000,exact,%,Peripheral oxygen saturation,,,
+spo2,observation_tables,8280,exact,%,Peripheral oxygen saturation,,,
+systolic_pressure,observation_tables,100,exact,mmHg,Invasive systolic arterial pressure,,,
+systolic_pressure,observation_tables,600,exact,mmHg,Non-invasive systolic arterial pressure,,,
+diastolic_pressure,observation_tables,120,exact,mmHg,Invasive diastolic arterial pressure,,,
+diastolic_pressure,observation_tables,620,exact,mmHg,Non-invasive diastolic arterial pressure,,,
+mean_pressure,observation_tables,110,exact,mmHg,Invasive mean arterial pressure,,,
+mean_pressure,observation_tables,610,exact,mmHg,Non-invasive mean arterial pressure,,,
+gcs_eye,observation_tables,10000300,exact,points,Glasgow Coma Score eye opening subscore,,,
+gcs_verbal,observation_tables,10000100,exact,points,Glasgow Coma Score verbal response subscore,,,
+gcs_motor,observation_tables,10000200,exact,points,Glasgow Coma Score motor response subscore,,,
+rass,observation_tables,15001565,exact,points,Richmond agitation-sedation scale,,,
+fio2,observation_tables,2010,exact,%,Inspired oxygen concentration,,,
+peep,observation_tables,2600,exact,cmH2O,Positive end expiratory pressure setting,,,
+peep,observation_tables,2610,exact,cmH2O,Positive end expiratory pressure,,,
+oxygen_flow,observation_tables,15001555,exact,L/min,Oxygen administration by mask,,,
+oxygen_flow,observation_tables,15001525,exact,L/min,Oxygen administration by nasal cannula,,,
+oxygen_device,observation_tables,15001555:device,exact,,Oxygen administration by mask,,,The same row says with what the oxygen was given
+oxygen_device,observation_tables,15001525:device,exact,,Oxygen administration by nasal cannula,,,The same row says with what the oxygen was given
+artificial_airway,observation_tables,15001552,exact,,Ventilator Airway Code,,,"Charted with a ventilator only: 1 tube, 2 tracheostomy, 3 to 6 a mask, helmet or mouth piece"
+,observation_tables,3845,exact,,Ventilator mode,,,Left out: the modes of one make of ventilator only. The airway code and the pressure say that a ventilator is on
+pao2,observation_tables,20000200,exact,mmHg,Oxygen [Partial pressure] in Arterial blood,,,
+ph,observation_tables,20000300,exact,pH,pH of Arterial blood,,,
+bicarbonate,observation_tables,20004200,exact,mmol/L,Bicarbonate [Moles/volume] in Arterial blood,,,
+lactate,observation_tables,24000524,exact,mmol/L,Lactate [Mass/volume] in Arterial blood,,,
+lactate,observation_tables,24000732,exact,mmol/L,Lactate [Moles/volume] in Venous blood,,,
+lactate,observation_tables,24000485,exact,mmol/L,Lactate [Moles/volume] in Venous blood,,,
+creatinine,observation_tables,20000600,exact,µmol/L,Creatinine [Moles/volume] in Blood,,,
+,observation_tables,24000572,exact,,Creatinine [Moles/volume] in Urine,,,Left out: urine
+,observation_tables,24000573,exact,,Creatinine [Moles/volume] in Urine,,,Left out: urine
+bilirubin,observation_tables,20004300,exact,µmol/L,Bilirubin.total [Moles/volume] in Serum or Plasma,,,
+platelets,observation_tables,20000110,exact,10^9/L,Platelets [#/volume] in Blood,,,
+white_cells,observation_tables,20000700,exact,10^9/L,Leukocytes [#/volume] in Blood,,,
+hemoglobin,observation_tables,24000548,exact,g/L,Hemoglobin [Mass/volume] in Arterial blood,,,
+hemoglobin,observation_tables,20000900,exact,g/L,Hemoglobin [Mass/volume] in Blood,,,
+hemoglobin,observation_tables,24000836,exact,g/L,Hemoglobin [Mass/volume] in Blood,,,
+sodium,observation_tables,20000400,exact,mmol/L,Sodium [Moles/volume] in Blood,,,
+sodium,observation_tables,24000519,exact,mmol/L,Sodium [Moles/volume] in Blood,,,
+sodium,observation_tables,24000658,exact,mmol/L,Sodium [Moles/volume] in Blood,,,
+sodium,observation_tables,24000835,exact,mmol/L,Sodium [Moles/volume] in Blood,,,
+sodium,observation_tables,24000866,exact,mmol/L,Sodium [Moles/volume] in Blood,,,
+,observation_tables,20003200,exact,,Sodium [Moles/volume] in Urine,,,Left out: urine
+potassium,observation_tables,20000500,exact,mmol/L,Potassium [Moles/volume] in Blood,,,
+potassium,observation_tables,24000520,exact,mmol/L,Potassium [Moles/volume] in Blood,,,
+potassium,observation_tables,24000833,exact,mmol/L,Potassium [Moles/volume] in Blood,,,
+potassium,observation_tables,24000867,exact,mmol/L,Potassium [Moles/volume] in Blood,,,
+urea_nitrogen,observation_tables,20004100,exact,mmol/L urea,Urea [Moles/volume] in Venous blood,,,"Urea, converted to urea nitrogen"
+,observation_tables,24000754,exact,,Urea [Moles/volume] in Urine,,,Left out: urine
+,observation_tables,24000564,exact,,Lactate [Moles/volume] in Cerebral spinal fluid,,,Left out: cerebrospinal fluid
+glucose,observation_tables,20005110,exact,mmol/L,Glucose [Moles/volume] in Serum or Plasma,,,
+glucose,observation_tables,24000523,exact,mmol/L,Glucose [Moles/volume] in Serum or Plasma,,,
+glucose,observation_tables,24000585,exact,mmol/L,Glucose [Moles/volume] in Serum or Plasma,,,
+albumin,observation_tables,24000605,exact,g/L,Albumin [Mass/volume] in Serum or Plasma,,,
+inr,observation_tables,24000567,exact,ratio,INR in Blood by Coagulation assay,,,
+crp,observation_tables,20002200,exact,mg/L,C reactive protein [Mass/volume] in Serum or Plasma,,,
+procalcitonin,observation_tables,24000570,exact,µg/L,Procalcitonin [Mass/volume] in Serum or Plasma,,,
+urine,observation_tables,10020000,exact,mL,Hourly urine volume,,,"Charted in ml/h since the measurement before, and turned into a volume by the adapter"
+,observation_tables,30005110,exact,,Fluid balance,,,"Left out: all fluids that leave the patient, not only urine"
+weight,observation_tables,10000400,exact,kg,Body weight,,,Rounded to 5 kg by the source
+height,observation_tables,10000450,exact,cm,Body height measure,,,Rounded to 5 cm by the source
+renal_replacement_charted,observation_tables,10002508,exact,,Haemofiltration,,,Charted as 0 or 1

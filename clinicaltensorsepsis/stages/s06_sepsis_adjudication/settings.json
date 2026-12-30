@@ -1,0 +1,81 @@
+{
+  "protocol": "The sepsis stage brings the suspected infections of stage 04 and the hourly organ scores of stage 05 together. A stay has sepsis if its score rises by at least 2 points in the window around a suspected infection. Every suspected infection is tested, in the order in which they began, and the first with such a rise gives the label. Every definition is applied to every database, and nothing is dropped: a stay without sepsis says why. The score at an hour and the score it is compared with hold only what was known at that hour. Each label carries the moment from which it was certain.",
+  "definitions": {
+    "rules": ["best available", "common"],
+    "versions": ["SOFA", "SOFA-2"],
+    "baselines": ["zero", "seen"],
+    "main": ["best available", "SOFA", "zero"],
+    "reason": "All combinations are written, so that no choice is hidden. The main one is the closest to Sepsis-3 as it was published: the strictest infection rule of the database, the original SOFA, and a score of zero before the infection (Singer 2016, Seymour 2016)."
+  },
+  "baselines": {
+    "zero": {
+      "from": "zero",
+      "reason": "Sepsis-3 takes the score before the infection to be zero where no organ failure is known from before, and ICU databases seldom show the weeks before. mimic-code and most studies do the same. It counts a chronic organ failure as if it were new (Christensen 2023, Zhu 2026)."
+    },
+    "seen": {
+      "from": "lowest",
+      "look_back_minutes": null,
+      "unmeasured_organs": "from the first measurement",
+      "open_points": "unchanged unless shown",
+      "reason": "Only a rise that the record shows. The score is compared with the lowest score so far in the window, as in Zhu 2026. An organ counts from its first measurement on, because a first value that is already bad shows no rise. Where the record leaves open how many points an organ has, as for oxygen with no FiO2, it is taken to be unchanged unless that is impossible. A patient who arrives with failing organs and gets no worse has no sepsis by this baseline."
+    }
+  },
+  "settings": {
+    "window_before_minutes": {
+      "value": 2880,
+      "reason": "Seymour 2016: from 48 hours before the infection began."
+    },
+    "window_after_minutes": {
+      "value": 1440,
+      "reason": "Seymour 2016: to 24 hours after the infection began."
+    },
+    "rise": {
+      "value": 2,
+      "reason": "Singer 2016: a rise of 2 points or more."
+    },
+    "infections_tested": {
+      "value": "every",
+      "reason": "Organs may fail only around a second infection. Testing the first alone would call such a stay free of sepsis."
+    },
+    "date_only_means": {
+      "value": "a random time of the day",
+      "reason": "Some cultures and prescriptions have a date and no hour: all antibiotics of CareVue (MIMIC-III prescriptions). The time is drawn at random within that day, from the stay and the date, so that it is the same in every run and for every rule. A fixed time can be read from the clock: with the middle of the day, the time of day added 0.13 AUROC to a model of sepsis in the next 6 hours, on the labels of the common rule in CareVue, against 0.01 to 0.03 in MIMIC-IV and eICU. The time is never placed after the moment at which the infection was certain. Where the patient died or left the hospital during that day, and before the infection was certain, the day ends at that moment."
+    },
+    "window_for_infections_before_the_icu": {
+      "value": "from the infection",
+      "reason": "Seymour 2016 counts the window from the infection, wherever the patient was. Organ scores exist only in the ICU, so an infection that began some hours before it has a shorter window here."
+    }
+  },
+  "fixed": {
+    "sepsis begins": {
+      "value": "when both the infection and the failing organs are there",
+      "reason": "Sepsis is an infection together with failing organs, so it begins when both are there. The time of either half alone lies before the condition was met. All of these times are kept in the tables, because the choice changes what a model is asked to predict (Cohen 2024)."
+    }
+  },
+  "comparisons": {
+    "second_baseline": "seen",
+    "variants": [
+      {"name": "24 hours before to 12 hours after", "settings": {"window_before_minutes": 1440, "window_after_minutes": 720}},
+      {"name": "12 hours before to 12 hours after", "settings": {"window_before_minutes": 720, "window_after_minutes": 720}},
+      {"name": "3 hours before to 3 hours after", "settings": {"window_before_minutes": 180, "window_after_minutes": 180}},
+      {"name": "only the first infection tested", "settings": {"infections_tested": "first"}},
+      {"name": "infections before the ICU get its first 24 hours", "settings": {"window_for_infections_before_the_icu": "from ICU admission"}},
+      {"name": "dates mean the middle of the day", "settings": {"date_only_means": "middle of the day"}},
+      {"name": "dates mean the start of the day", "settings": {"date_only_means": "start of the day"}},
+      {"name": "dates mean the end of the day", "settings": {"date_only_means": "end of the day"}},
+      {"name": "a rise of 3 points", "settings": {"rise": 3}},
+      {"name": "points that are open count as the least", "baseline": {"from": "lowest", "unmeasured_organs": "from the first measurement"}, "compared_with": "seen"},
+      {"name": "lowest score so far, first values count as a rise", "baseline": {"from": "lowest"}},
+      {"name": "lowest score of the last 24 hours, first values count as a rise", "baseline": {"from": "lowest", "look_back_minutes": 1440}}
+    ]
+  },
+  "replayed_stays": 2000,
+  "checks": {
+    "minimum_stays": 100,
+    "sepsis_among_infected": [0.75, 0.97],
+    "certain_in_icu": 0.9,
+    "known_only_by_date": 0.25,
+    "possible": 0.02
+  },
+  "medians_in_report": {"demo": true, "full": false}
+}

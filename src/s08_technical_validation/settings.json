@@ -1,0 +1,13 @@
+{
+  "protocol": "The hospitals of a database and its years are set side by side: how many stays have a suspected infection, sepsis, or each kind of record. Where they differ, part of what a study finds may be a difference in what was written down.",
+  "databases": {
+    "value": ["mimiciv", "mimic3-carevue", "eicu-crd", "sicdb"],
+    "reason": "HiRID has one hospital and gives no year of admission, so there is nothing to compare in it."
+  },
+  "settings": {
+    "smallest_hospital": {"value": 100, "reason": "Usable stays that a hospital must have to be compared with the others. In a smaller one a share says little, and could say something about a single patient."},
+    "fewest_stays": {"value": 200, "reason": "Usable stays that a year must have to be compared with the year before."}
+  },
+  "recorded": ["lactate", "bilirubin", "pao2", "gcs_total", "rass", "urine", "vasoactive", "ventilation", "renal_replacement"],
+  "checks": {"hospitals_without_a_record_warning": 0.1, "hospital_spread_warning": 3, "years_change_warning": 0.667, "years_share_least": 0.1}
+}

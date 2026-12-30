@@ -1,0 +1,8 @@
+concept,kind,purpose,table,item,match,label,note
+airway,tube in place,,data_range,720,exact,EndotrachealTube,
+airway,tracheostomy,,data_range,3041,exact,TrachealCannula,
+,,,cases,^Surgical site: *(unknown|\.?)$|^Admission: *(unknown)?$,pattern,,Left out: not stated
+surgery,operation,,cases,^Surgical site: ,pattern,,The form names a site only for surgical patients
+surgery,planned admission,,cases,^Admission: Elective$,pattern,,
+surgery,unplanned admission,,cases,^Admission: (Urgent|Emergency)$,pattern,,
+surgery,heart operation,,cases,^Heart operation$,pattern,,

@@ -1,0 +1,33 @@
+{
+  "releases": {
+    "full": {
+      "release": "1.1.1",
+      "expected_stays": 33905,
+      "expected_source": "Faltys et al., PhysioNet 2021, release 1.1.1",
+      "unpacked": "outputs/unpacked_hirid"
+    },
+    "demo": {
+      "path": "outputs/synthetic_hirid",
+      "release": "synthetic",
+      "expected_stays": 60,
+      "expected_source": "made by databases/hirid/invented_patients.py",
+      "synthetic": true
+    }
+  },
+  "infection_rule": {
+    "value": ["course"],
+    "reason": "It has neither cultures nor diagnoses, so only the antibiotics are left."
+  },
+  "evidence_level": {
+    "value": 5,
+    "reason": "No cultures, no diagnoses, and only the antibiotics of the ICU."
+  },
+  "norepinephrine_written_as": {
+    "value": "base",
+    "reason": "SOFA-2 asks for the dose of the base, and 1 mg of base is 2 mg of the tartrate (Ranzani 2025, footnote k). HiRID names the drug by its strength, 1 mg/ml. The composition of the Swiss product reads Noradrenalinum ut Noradrenalini tartras, so the strength is that of the base."
+  },
+  "may_share_patients_with": {
+    "value": [],
+    "reason": "Its hospital, in Bern, Switzerland, is in no other database."
+  }
+}

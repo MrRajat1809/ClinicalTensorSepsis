@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+desktop.ini
+/.claude/
+/_temp/
+/data/
+/databases.ini
+/demo/
+/Documents/
+/outputs/
+/reports/
+/rerun_frozen_*/
+/study/
+/user_guide/_build/
+/user_guide/reference/

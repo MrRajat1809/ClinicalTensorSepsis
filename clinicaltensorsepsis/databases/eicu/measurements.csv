@@ -1,0 +1,89 @@
+concept,table,item,match,unit,label,other_unit,refuse_unit,note
+heart_rate,vitalperiodic,heartrate,exact,/min,,,,
+respiratory_rate,vitalperiodic,respiration,exact,/min,,,,
+temperature,vitalperiodic,temperature,exact,°C,,,,Some hospitals send °F; recognized from the value
+spo2,vitalperiodic,sao2,exact,%,,,,
+systolic_pressure,vitalperiodic,systemicsystolic,exact,mmHg,,,,
+diastolic_pressure,vitalperiodic,systemicdiastolic,exact,mmHg,,,,
+mean_pressure,vitalperiodic,systemicmean,exact,mmHg,,,,
+systolic_pressure,vitalaperiodic,noninvasivesystolic,exact,mmHg,,,,
+diastolic_pressure,vitalaperiodic,noninvasivediastolic,exact,mmHg,,,,
+mean_pressure,vitalaperiodic,noninvasivemean,exact,mmHg,,,,
+heart_rate,nursecharting,Heart Rate / Heart Rate,exact,/min,,,,
+heart_rate,nursecharting,Pulse / Value,exact,/min,,,,
+respiratory_rate,nursecharting,Respiratory Rate / Respiratory Rate,exact,/min,,,,
+temperature,nursecharting,Temperature / Temperature (C),exact,°C,,,,
+,nursecharting,Temperature / Temperature (F),exact,,,,,Left out: the same reading as Temperature (C)
+spo2,nursecharting,O2 Saturation / O2 Saturation,exact,%,,,,
+spo2,nursecharting,SpO2 / Value,exact,%,,,,
+systolic_pressure,nursecharting,Non-Invasive BP / Non-Invasive BP Systolic,exact,mmHg,,,,
+diastolic_pressure,nursecharting,Non-Invasive BP / Non-Invasive BP Diastolic,exact,mmHg,,,,
+mean_pressure,nursecharting,Non-Invasive BP / Non-Invasive BP Mean,exact,mmHg,,,,
+systolic_pressure,nursecharting,Invasive BP / Invasive BP Systolic,exact,mmHg,,,,
+diastolic_pressure,nursecharting,Invasive BP / Invasive BP Diastolic,exact,mmHg,,,,
+mean_pressure,nursecharting,Invasive BP / Invasive BP Mean,exact,mmHg,,,,
+mean_pressure,nursecharting,MAP (mmHg) / Value,exact,mmHg,,,,
+mean_pressure,nursecharting,Arterial Line MAP (mmHg) / Value,exact,mmHg,,,,
+gcs_total,nursecharting,Glasgow coma score / GCS Total,exact,points,,,,"""Unable to score due to medication"" is kept as text"
+gcs_total,nursecharting,Score (Glasgow Coma Scale) / Value,exact,points,,,,
+gcs_eye,nursecharting,Glasgow coma score / Eyes,exact,points,,,,
+gcs_eye,nursecharting,Best Eye Response / Value,exact,points,,,,
+gcs_eye,nursecharting,Eye Opening / Value,exact,points,,,,
+gcs_verbal,nursecharting,Glasgow coma score / Verbal,exact,points,,,,
+gcs_verbal,nursecharting,Best Verbal Response / Value,exact,points,,,,
+gcs_verbal,nursecharting,Verbal Response / Value,exact,points,,,,
+gcs_motor,nursecharting,Glasgow coma score / Motor,exact,points,,,,
+gcs_motor,nursecharting,Best Motor Response / Value,exact,points,,,,
+gcs_motor,nursecharting,Motor Response / Value,exact,points,,,,
+gcs_eye,physicalexam,Eyes,exact,points,GCS/Eyes Score,,,
+gcs_verbal,physicalexam,Verbal,exact,points,GCS/Verbal Score,,,
+gcs_motor,physicalexam,Motor,exact,points,GCS/Motor Score,,,
+gcs_total,physicalexam,Total,exact,points,GCS,,,
+,apacheapsvar,eyes,exact,,,,,"Left out: one worst value for the first day, with no time"
+rass,nursecharting,RASS / Value,exact,points,,,,
+rass,nursecharting,Sedation Scale/Score/Goal / Sedation Score:RASS,exact,points,,,,The scale named at the same time is RASS
+riker_sas,nursecharting,Sedation Scale/Score/Goal / Sedation Score:SAS,exact,points,,,,The scale named at the same time is SAS
+,nursecharting,Sedation Scale/Score/Goal / Sedation Score:,exact,,,,,"Left out: no scale is named, and the same number means different things on RASS, SAS and Ramsay"
+,nursecharting,SEDATION SCORE / Value,exact,,,,,Left out: no scale is named
+fio2,respiratorycharting,FiO2,exact,%,,,,
+fio2,respiratorycharting,FIO2 (%),exact,%,,,,
+fio2,respiratorycharting,O2 Percentage,exact,%,,,,
+fio2,respiratorycharting,Set Fraction of Inspired Oxygen (FIO2),exact,%,,,,
+,nursecharting,O2 L/% / O2 L/%,exact,,,,,Left out: mixes liters per minute with percent
+oxygen_flow,respiratorycharting,LPM O2,exact,L/min,,,,
+peep,respiratorycharting,PEEP,exact,cmH2O,,,,
+peep,respiratorycharting,PEEP/CPAP,exact,cmH2O,,,,
+oxygen_device,nursecharting,O2 Admin Device / O2 Admin Device,exact,,,,,
+oxygen_device,respiratorycharting,O2 Device,exact,,,,,
+ventilator_mode,respiratorycharting,Mechanical Ventilator Mode,exact,,,,,
+pao2,lab,paO2,exact,mmHg,,,,The source does not say whether the blood was arterial
+ph,lab,pH,exact,pH,,,,The source does not say whether the blood was arterial
+fio2,lab,FiO2,exact,%,,,l/min|lpm|liter|litre,Some hospitals enter the oxygen flow here
+lactate,lab,lactate,exact,mmol/L,,,,
+creatinine,lab,creatinine,exact,mg/dL,,,,
+bilirubin,lab,total bilirubin,exact,mg/dL,,,,
+platelets,lab,platelets x 1000,exact,K/uL,,,,
+white_cells,lab,WBC x 1000,exact,K/uL,,,,
+hemoglobin,lab,Hgb,exact,g/dL,,,,
+sodium,lab,sodium,exact,mmol/L,,,,
+potassium,lab,potassium,exact,mmol/L,,,,
+bicarbonate,lab,bicarbonate,exact,mmol/L,,,,
+urea_nitrogen,lab,BUN,exact,mg/dL,,,,
+glucose,lab,glucose,exact,mg/dL,,,,
+albumin,lab,albumin,exact,g/dL,,,,
+inr,lab,PT - INR,exact,ratio,,,,
+crp,lab,CRP,exact,mg/dL,,mg/L,,"Read from the text and the unit that the hospital sent. The number beside it is labeled mg/dL, but for hospitals that sent mg/L it was often multiplied by 10 instead of divided"
+crp,lab,CRP-hs,exact,mg/L,,mg/dL,,"Read from the text and the unit that the hospital sent, for the same reason as CRP"
+,intakeoutput,\|(Output|Intake) \(ml\)\|.*bladder irr,pattern,,,,,"Left out: bladder irrigation, recorded for few patients and not separable from urine"
+,intakeoutput,\|Output \(ml\)\|.*(count|occurrence|number of|unmeasured|incontinen|mixed),pattern,,,,,"Left out: a count, or urine mixed with stool"
+urine_operating_room,intakeoutput,\|Output \(ml\)\|OR urine$,pattern,mL,,,,"A total for the whole operation, charted at one time"
+urine,intakeoutput,\|Output \(ml\)\|.*(urin|foley|void|urethral|straight cath|condom|indwelling catheter output|nephrostomy|ureteral|urostomy|ileal conduit|suprapubic),pattern,mL,,,,"Free text that differs by hospital, so matched by words"
+weight,patient,admissionweight,exact,kg,,,,
+height,patient,admissionheight,exact,cm,,,,
+oxygen_device,respiratorycharting,Oxygen Delivery Method,exact,,,,,
+oxygen_device,respiratorycharting,Respiratory Device,exact,,,,,
+oxygen_device,respiratorycharting,RETIRED O2 Device,exact,,,,,
+ventilator_mode,respiratorycharting,RT Vent On/Off,exact,,,,,
+ventilator_mode,respiratorycharting,Ventilator Support Mode,exact,,,,,
+ventilator_mode,respiratorycharting,Non-invasive Ventilation Mode,exact,,,,,
+renal_replacement_charted,intakeoutput,"\|Dialysis \(ml\)\|Out$|\|Ultrafiltration$|CRRT.*(remov|out)|HemodialysisOut$",pattern,,,,,What the machine took off

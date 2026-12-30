@@ -1,0 +1,31 @@
+{
+  "releases": {
+    "full": {
+      "release": "1.4",
+      "expected_stays": null,
+      "expected_source": "no count is published"
+    },
+    "demo": {
+      "path": "demo/mimic-iii-clinical-database-demo-1.4",
+      "release": "MIMIC-III demo 1.4",
+      "expected_stays": 59,
+      "expected_source": "CareVue stays, counted in the demo"
+    }
+  },
+  "infection_rule": {
+    "value": ["culture"],
+    "reason": "A culture with an antibiotic is the rule of Sepsis-3 (Seymour 2016)."
+  },
+  "evidence_level": {
+    "value": 2,
+    "reason": "Cultures with times, but antibiotics only by date."
+  },
+  "norepinephrine_written_as": {
+    "value": "base",
+    "reason": "SOFA-2 asks for the dose of the base, and 1 mg of base is 2 mg of the bitartrate (Ranzani 2025, footnote k). MIMIC-III does not say which of the two it writes. Product labels in the United States give the base. Stage 05 shows what a wrong guess would change."
+  },
+  "may_share_patients_with": {
+    "value": ["mimiciv"],
+    "reason": "Both come from one hospital in two eras: stays were checked, persons cannot be."
+  }
+}

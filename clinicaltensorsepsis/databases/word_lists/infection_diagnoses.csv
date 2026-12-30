@@ -1,0 +1,35 @@
+field,pattern,value,site,note
+words,non-?infectious|hypersensitivity|cholangiocarcinoma|hepatitis|HIV positive|aspiration pneumonitis|cholecystectomy/cholangitis|s/p cholecystectomy,other,,"Not an infection, or one that antibiotics do not treat. Cholecystectomy/cholangitis is the APACHE name for any removal of the gallbladder"
+words,\|fever|hematological effect of infection|infectious diseases\|consultations,other,,A sign that has other causes too
+words,\(SIRS\)\|due to infectious process,infection,blood or whole body,
+words,\(SIRS\),other,,Signs of inflammation with no infection named
+words,septic arthritis|osteomyelitis|cellulitis|fasciitis|wound infection|soft tissue infection|cutaneous/soft tissue|infected pressure ulcer|diabetic foot infection|infectious dermatitis|skin. bone and joint infections,infection,"skin, bone or joint",
+words,sepsis. pulmonary|pneumonia|empyema|lung abscess|purulent bronchitis|pulmonary infections|respiratory infection|Respiratory\|Infection/abscess,infection,lung,
+words,sepsis. renal|urinary tract infection|pyelonephritis|renal abscess|perinephric|GU infections|renal infection,infection,urinary tract,
+words,sepsis. GI|peritonitis|intra-abdominal abscess|appendicitis|cholangitis|cholecystitis|diverticulitis|GI infections|perforation|difficile|fistula/abscess,infection,abdomen,A perforated bowel is in the list of Angus 2001 as well
+words,meningitis|encephalitis|CNS abscess|CNS infections|abscess. neurologic,infection,nervous system,
+words,endocarditis|graft infection|cardiovascular\|infection|infected vascular|vascular infections,infection,heart or vessel,
+words,sinusitis|epiglottitis|head and neck infections,infection,upper airway,
+words,sepsis|septic shock|bacteremia|fungemia|disseminated fungal,infection,blood or whole body,
+icd9,^(038|7907|99591|99592|78552),infection,blood or whole body,"ICD-9-CM: the infection codes of Angus 2001 (Crit Care Med 29:1303), as printed in Rhee 2015 (PMC4318944, Table 1), with the explicit codes for sepsis"
+icd9,^(48[1256]|510|513|49121|494),infection,lung,Angus 2001. Aspiration pneumonia (507.0) and viral pneumonia (480) are not in that list
+icd9,^(590|597|5990|601),infection,urinary tract,Angus 2001
+icd9,^(54[0-2]|562[01][13]|566|567|5695|56983|572[01]|5750|00[1-5]|00[89]),infection,abdomen,Angus 2001
+icd9,^(68[1-3]|686|7110|730),infection,"skin, bone or joint",Angus 2001
+icd9,^(32[0245]),infection,nervous system,Angus 2001
+icd9,^(42[01]|451),infection,heart or vessel,Angus 2001
+icd9,^(46[1-5]),infection,upper airway,Angus 2001
+icd9,^(61[4-6]),infection,pelvis,Angus 2001
+icd9,^(9966|9985|9993),infection,after a procedure,"Angus 2001. Rhee 2015 prints 993.3, which is an effect of air pressure; 999.3 is infection after medical care"
+icd9,^(01[0-8]|02[0-7]|03[0-79]|04[01]|09[0-8]|10[0-4]|11[0-24-8]),infection,named organism,Angus 2001
+icd10,^(A4[01]|R652|R7881|A021|B377),infection,blood or whole body,"ICD-10: no published translation of the list of Angus was found, so this is our own, chapter by chapter"
+icd10,^(J1[3-8]|J20[0-2]|J440|J47|J85|J86),infection,lung,Our translation
+icd10,^(N1[0-2]|N136|N151|N34|N390|N41),infection,urinary tract,Our translation
+icd10,^(A0[0-9]|K3[5-7]|K57([0248]|[1359][23])|K61|K63[01]|K65|K67|K681|K75[01]|K810|K830),infection,abdomen,Our translation. K57 counts only where the digits after it say inflammation
+icd10,^(L0[1-48]|M00|M01|M462|M86|M726),infection,"skin, bone or joint",Our translation
+icd10,^(G0[0-3]|G0[68]),infection,nervous system,Our translation
+icd10,^(I30|I33|I38|I39|I80),infection,heart or vessel,Our translation
+icd10,^(J0[1-6]),infection,upper airway,Our translation
+icd10,^(N7[0-7]),infection,pelvis,Our translation
+icd10,^(T802|T814|T826|T827|T835|T836|T84[5-7]|T857),infection,after a procedure,Our translation
+icd10,^(A[1-3]|A4[2-9]|A5|A6[0-9]|B3[5-9]|B4[0-9]|B95|B96),infection,named organism,Our translation

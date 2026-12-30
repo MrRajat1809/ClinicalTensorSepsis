@@ -1,0 +1,14 @@
+{
+  "protocol": "The MIMIC Code Repository builds a Sepsis-3 label for MIMIC-IV that many studies use. Its SQL is run here unchanged, and its labels are compared with those of stage 06 under the definition that the two share: an antibiotic with a culture, the original SOFA, and a score of zero before the infection. The two were written separately and differ on purpose in which samples and antibiotics count, so they cannot agree on every stay. What must agree is the step from infections and scores to labels, and nearly all labels once the infections are the same.",
+  "sql": "mimic_code_sql",
+  "database": "mimiciv",
+  "settings": {
+    "screening": {"value": "^MRSA|staph aureus (swab|screen|preop)|VANCOMYCIN RESISTANT|carbapenemase|\\bVRE\\b|\\bCRE\\b", "reason": "Samples that search for carriage of a resistant germ are taken from many patients at admission and say nothing about a suspected infection. Stage 04 leaves them out; mimic-code counts them. This is the pattern of the list care.csv."}
+  },
+  "expected": {
+    "same_step": 1.0,
+    "same_infections": 0.95,
+    "from_infections": 0.8,
+    "reason": "Given its own infections and scores, stage 06 must give the labels of mimic-code without exception, as on the demo. With our scores and its infections, at least 95% of the stays found by either must be found by both. And at least 80% of the differences between the two whole ways must vanish once the infections are the same, as the scores follow the same table (Vincent 1996) and a rise of 2 points from zero is easily reached. The hourly scores themselves are not expected to agree: on the demo they are the same in 43% of the hours, because the two read gaps, breathing tubes and sedation differently. The last two limits are our own."
+  }
+}

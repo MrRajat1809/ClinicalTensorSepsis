@@ -1,0 +1,26 @@
+{#- The SOFA score of ICU stay 32359580 (open MIMIC-IV demo) at hours 0 to 36. Time runs down the page. -#}
+{%- set scores = [5, 6, 9, 9, 9, 11, 11, 11, 11, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 17, 16, 16, 16, 18, 18, 18, 18, 18, 18, 18] -%}
+{%- set hour, point, left, top, words_at = 7, 4, 34, 10, 118 -%}
+{%- set bottom = top + 36 * hour -%}
+{%- set line -%}
+{%- for score in scores[:-1] %} H{{ left + score * point }} V{{ top + loop.index * hour }}{% endfor -%}
+{%- endset -%}
+<svg viewBox="0 0 220 268" role="img" aria-label="SOFA score of one ICU stay over 36 hours: 5 points at admission, 11 when sepsis begins at hour 8, 16 when the label is certain at hour 23, 18 at the end">
+  <path class="area" d="M{{ left }} {{ top }}{{ line }} H{{ left }} Z"/>
+  <path class="axis" d="M{{ left }} {{ top }} V{{ bottom }}"/>
+  <path class="score" d="M{{ left + scores[0] * point }} {{ top }}{{ line }}"/>
+  {%- for h in (0, 12, 24, 36) %}
+  <text x="{{ left - 8 }}" y="{{ top + h * hour + 4 }}" text-anchor="end">{{ h }} h</text>
+  {%- endfor %}
+  {%- for score, y in ((scores[0], top), (scores[-1], bottom)) %}
+  <path class="axis" d="M{{ left + score * point + 5 }} {{ y }} H{{ words_at - 6 }}"/>
+  <text x="{{ words_at }}" y="{{ y + 4 }}">{{ score }} points</text>
+  {%- endfor %}
+  {%- for minute, words in ((493.52, "sepsis begins"), (1393.52, "label certain")) %}
+  {%- set x = left + scores[(minute // 60) | int] * point %}
+  {%- set y = (top + minute / 60 * hour) | round(1) %}
+  <path class="axis" d="M{{ x }} {{ y }} H{{ words_at - 6 }}"/>
+  <circle cx="{{ x }}" cy="{{ y }}" r="3.5"/>
+  <text x="{{ words_at }}" y="{{ y + 4 }}">{{ words }}</text>
+  {%- endfor %}
+</svg>

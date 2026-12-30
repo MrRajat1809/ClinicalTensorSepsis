@@ -1,0 +1,25 @@
+{
+  "protocol": "This stage gathers the results of stages 03 to 09 into reports/11_results_<profile>.json, from which the figures, tables and numbers of the article are taken, together with the reports of stages 09 and 10 on the alarms. It trains no model and changes no earlier result. Counts of stays are rounded to the nearest ten and small ones hidden, as in every report. Before it writes anything, it counts again what the earlier stages counted, and stops if one number differs.",
+  "databases": {
+    "value": ["mimiciv", "mimic3-carevue", "eicu-crd", "sicdb", "hirid"],
+    "reason": "The patients of every database are described. The results of the models are those of stage 09. Stage 10 has a report of its own on the alarms in HiRID."
+  },
+  "settings": {
+    "fewest_stays": {"value": 100, "reason": "A median, a share of hours or a result of a model is reported only if it rests on at least this many stays. Stage 09 uses the same limit for its test stays."},
+    "decimals": {"value": 5, "reason": "Decimals of a measured value, such as an AUROC. The paper shows two or three, and a value that has been rounded before can end up one off in the last place. Shares of patients or hours keep three, as more would tell the exact counts."}
+  },
+  "invented_patient": {
+    "value": {
+      "hours": 36, "culture": -5, "antibiotic": -2, "doses_in_the_icu": [5, 13, 21, 29],
+      "points": {"kidney": {"1": 2}, "cardiovascular": {"14": 3}, "platelets": {"20": 1}},
+      "sepsis_begins": {
+        "best available, SOFA, zero": 1, "best available, SOFA-2, zero": 1, "common, SOFA, zero": 5, "best available, SOFA, seen": 14
+      }
+    },
+    "reason": "Figure 1A. No real patient: the hours and organ points are made up, and the start of sepsis follows from the rules of stage 06, which a test checks."
+  },
+  "not_counts": {
+    "value": ["hospitals", "fewest_stays", "round_counts_to"],
+    "reason": "The names below which whole numbers count no patients, such as the number of hospitals. Every other whole number in the file must be rounded, or the export stops."
+  }
+}

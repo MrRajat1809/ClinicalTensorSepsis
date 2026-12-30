@@ -1,0 +1,21 @@
+concept,text,value
+riker_sas,Unarousable,1
+riker_sas,Very Sedated,2
+riker_sas,Sedated,3
+riker_sas,Calm/Cooperative,4
+riker_sas,Agitated,5
+riker_sas,Very Agitated,6
+riker_sas,Danger Agitation,7
+riker_sas,Dangerous Agitation,7
+gcs_motor,Obeys simple commands,6
+gcs_motor,Localizes to noxious stimuli,5
+gcs_motor,Withdraws,4
+gcs_motor,Abnormal flexion,3
+gcs_motor,Abnormal extension,2
+gcs_motor,Flaccid,1
+gcs_verbal,Oriented,5
+gcs_verbal,Clearly oriented/can indicate needs,5
+gcs_verbal,Confused,4
+gcs_verbal,Inappropriate words,3
+gcs_verbal,Incomprehensible sounds,2
+gcs_verbal,Trached or intubated,1
