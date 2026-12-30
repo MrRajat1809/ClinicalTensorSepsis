@@ -4,116 +4,67 @@ A harmonized multi-cohort temporal resource for Sepsis-3 research.
 
 ![Five databases, MIMIC-IV, MIMIC-III CareVue, eICU-CRD, SICdb and HiRID, go through CTS. Each comes out as three tables: the cohort, the labels and the series.](https://raw.githubusercontent.com/MrRajat1809/ClinicalTensorSepsis/main/user_guide/_static/five_databases_three_tables.png)
 
-Sepsis-3 is one definition on paper and several in practice. ICU databases do not record who meets it, so every study works it out with its own rules, and two studies of the same database can find very different patients.
+Sepsis-3 is one definition on paper and several in practice. ClinicalTensorSepsis (CTS) puts eight of them side by side, for the same patients, in five intensive care databases from the United States, Austria and Switzerland.
 
-ClinicalTensorSepsis (CTS) applies the same steps to five databases: MIMIC-IV, MIMIC-III CareVue, eICU-CRD, SICdb and HiRID. For every ICU stay it tells you:
+**[User guide](https://mrrajat1809.github.io/ClinicalTensorSepsis/)**
 
-- whether the stay can be studied, and if not, why;
-- whether it had sepsis under each of eight definitions, and when the sepsis began;
-- what was known about the patient at every hour.
+## Why it was made
 
-CTS is code and holds no patient data. You run it on your own copies of the databases, and nothing leaves your computer.
+Sepsis-3 asks for a suspected infection and a rise of at least 2 points in the SOFA score. The record of an intensive care unit states neither. Someone has to decide which cultures and antibiotics count as a suspicion, and from which score the rise is counted, and each study decides for itself. Five studies looked for sepsis in the same 46,520 patients and found it in [17 to 42% of them](https://doi.org/10.1093/jamia/ocag144).
 
-**[Read the user guide](https://mrrajat1809.github.io/ClinicalTensorSepsis/)**
+A cohort from one paper is therefore hard to compare with a cohort from another. And when a model does worse in a new hospital, the patients may be different, or only the way in which sepsis was counted. From the outside, the two look the same.
 
-## Start
+CTS was made to tell them apart. It reads every database by the same rules and lets one choice change at a time, so that a difference between two results can be followed to its source.
+
+## Five databases, eight definitions
+
+| Database | Where and when | ICU stays | With sepsis | Across the eight definitions |
+|---|---|---:|---:|---:|
+| MIMIC-IV | Boston, 2008 to 2022 | 75,540 | 43% | 24 to 48% |
+| MIMIC-III CareVue | Boston, 2001 to 2008 | 16,450 | 47% | 29 to 58% |
+| eICU-CRD | 208 hospitals in the United States, 2014 to 2015 | 122,480 | 26% | 12 to 42% |
+| SICdb | Salzburg, 2013 to 2021 | 12,930 | 54% | 34 to 54% |
+| HiRID | Bern, 2008 to 2016 | 33,150 | 28% | 17 to 28% |
+
+These are the 260,550 stays of adults that can be studied. Within a row the patients never change, only the definition does.
+
+The eight come from three choices: what counts as an infection, from which score the rise is counted, and whether the score is SOFA or its revision, SOFA-2. The column "With sepsis" shows the version closest to Sepsis-3 as published that each record allows. CTS does not say which of the eight is right. A label tells you that the record meets the criteria, not that a doctor found sepsis.
+
+## How it is built
+
+All databases go through the same seven steps. What differs between them, such as the names of drugs and the units of a laboratory, is kept apart from these steps, and [a new database](https://mrrajat1809.github.io/ClinicalTensorSepsis/looking_inside/add_a_database.html) is one new folder.
+
+Time runs as it did at the bedside. A blood sample taken at 6 and reported at 8 appears at 8, so a model never sees what the staff could not have seen. Hours without a measurement stay empty.
+
+Every choice can be read and questioned. Each limit and each time window stands in a settings file with the reason for it, and each label can be followed back to the rows of the database behind it.
+
+CTS ends with the cohort, the labels and the hourly series. How to split the patients, what to do about the gaps and which model to train depend on the question, and they are left to your study.
+
+## Use it
 
 ```bash
 pip install clinicaltensorsepsis
-cts check        # makes the file databases.ini: write into it where your databases are
-cts check        # now checks that every file is there
-cts run          # builds the data
 ```
 
-On a laptop with 8 GB of memory, all five databases take about 9 hours. One database is enough to begin.
+CTS is code and holds no patient data. It works on your own copies of the databases, one or all five, and nothing leaves your computer. A laptop with 8 GB of memory builds all five in about 9 hours.
 
-## What you get
+The [user guide](https://mrrajat1809.github.io/ClinicalTensorSepsis/) takes over from here. Its [first run](https://mrrajat1809.github.io/ClinicalTensorSepsis/getting_started/first_run_on_open_data.html) uses open data and needs no approval.
 
-For each database, three tables that share the column `stay`:
+## The article
 
-| Table | What it says |
-|---|---|
-| `cohort.parquet` | which ICU stays can be studied, who the patients were and how the stay ended |
-| `labels.parquet` | who had sepsis under each definition, and from when |
-| `series_*.parquet` | what was measured and given, hour by hour |
+The package is in `clinicaltensorsepsis/`. The analyses of the article are in `src/`, and its figures in `Figures/`. The article asks what happens to the alarms of a sepsis model when only the definition of sepsis changes.
 
-This is where CTS ends and your study begins. It does not split the patients, fill gaps or train a model.
-
-No access to the databases yet? Add `--demo` to `cts check` and `cts run`, and use the [open demos](https://mrrajat1809.github.io/ClinicalTensorSepsis/getting_started/first_run_on_open_data.html).
-
-## Take what your study needs
-
-Choose your patients, and take their first 48 hours:
-
-```bash
-cts cohort mimiciv --where "age >= 18" --where first_stay --where included
-cts export mimiciv --stays study/mimiciv/cohort.csv --to-hour 48
-```
-
-| Command | What you get |
-|---|---|
-| `cts cohort` | your patients, and how many each filter removes |
-| `cts table` | the first table of your paper |
-| `cts export` | the hourly data, as a table or as arrays |
-| `cts explain` | why a stay has sepsis or not, with the rows of the database behind it |
-| `cts label` | labels under your own definition |
-| `cts attach` | your own data, matched to the same stays and hours |
-
-## What is where
-
-```text
-clinicaltensorsepsis/          the package
-  databases/                   what differs between the databases
-  stages/                      the seven steps that are the same for all
-  user_tools/                  the commands for your own study
-src/                           the analyses of the article
-  s08_technical_validation/    are the labels right, and do they hold across hospitals and years?
-  s09_benchmark/               models that warn of sepsis, and their alarms judged by every definition
-  s10_test_in_hirid/           do the two starting scores also disagree on alarms in HiRID?
-  s11_results_and_figures/     the numbers and figures of the article
-user_guide/                    the pages of the user guide
-tests/
-docker/                        the same Python and libraries as ours
-Figures/                       the figures of the article
-```
-
-Every stage has the same parts: numbered scripts in `steps/`, which run in that order, and `settings.json`, which holds each choice with its reason.
-
-To add a database, you add one folder. [This page](https://mrrajat1809.github.io/ClinicalTensorSepsis/looking_inside/add_a_database.html) shows how.
-
-## Reproduce the article
-
-You need all five databases, which are 37 GB as downloaded, room for the results, 6 GB of memory and Docker. On a laptop with 8 GB of memory, it takes at most 31 hours.
-
-Get the code, and write a file `databases.ini` into its folder:
-
-```bash
-git clone https://github.com/MrRajat1809/ClinicalTensorSepsis
-cd ClinicalTensorSepsis
-```
-
-```ini
-[databases]
-mimiciv = /data/physionet/mimiciv/3.1
-mimic3-carevue = /data/physionet/mimic3-carevue/1.4
-eicu-crd = /data/physionet/eicu-crd/2.0
-sicdb = /data/physionet/sicdb/1.0.8
-hirid = /data/physionet/hirid/1.1.1
-```
-
-Build the image, start it, and run. On a Mac, first give Docker 6 GB of memory under Settings → Resources.
+To reproduce it, you need all five databases (37 GB as downloaded), Docker with 6 GB of memory and up to 31 hours on a laptop. Say in `databases.ini` where the databases are, as [the guide shows](https://mrrajat1809.github.io/ClinicalTensorSepsis/getting_started/run_on_the_full_databases.html), and put this file into the folder of the code. Then:
 
 ```bash
 bash docker/start.sh build
 bash docker/start.sh full
 docker exec -it cts_full cts check
-docker exec -it cts_full cts run                            # stages 01 to 07: the data
-docker exec -it cts_full python -m src.reproduce_article    # stages 08 to 11: the analyses
+docker exec -it cts_full cts run                            # the data
+docker exec -it cts_full python -m src.reproduce_article    # the analyses
 ```
 
-The databases are only read, and the container has no network. If a stage stops, it tells you how to go on.
-
-| In the article | Report | Script in `src/` |
+| In the article | Report in `reports/` | Script in `src/` |
 |---|---|---|
 | Table 1, Figure 1 | `11_results_full` | `s11_results_and_figures/steps/01_collect_article_results.py` |
 | Table 2, Figures 2 and 3 | `09_alarms_by_definition_full` | `s09_benchmark/steps/10_judge_alarms_by_each_definition.py` |
@@ -121,21 +72,10 @@ The databases are only read, and the container has no network. If a stage stops,
 | Table S7 | `10_test_in_hirid_full` | `s10_test_in_hirid/steps/03_judge_alarms.py` |
 | Agreement with the MIMIC Code Repository | `08_mimic_code_full` | `s08_technical_validation/steps/01_compare_with_mimic_code.py` |
 
-To compare your results with those of someone else, put their file into `reports/`. Counts must be equal. Results of models may differ by up to 0.005, because another processor can change their last digits.
-
-```bash
-docker exec -it cts_full python -m src.compare_two_runs reports/11_results_full.json reports/their_results.json
-```
-
-The figures are drawn outside the container and need the font Arial:
-
-```bash
-pip install -e . matplotlib
-python -m src.draw_figures
-```
+`python -m src.compare_two_runs` compares two files of results. Counts must be equal, and results of models may differ by up to 0.005, because another processor can change their last digits. `python -m src.draw_figures` draws the figures; it runs outside the container and needs matplotlib and the font Arial.
 
 ## License
 
-The code is under the [MIT License](LICENSE). The databases have their own terms. These terms also cover everything CTS writes to `outputs/` and `study/`.
+The code is under the [MIT License](https://github.com/MrRajat1809/ClinicalTensorSepsis/blob/main/LICENSE). The databases have their own terms, which also cover everything that CTS writes to `outputs/` and `study/`.
 
 The SQL files in `src/s08_technical_validation/mimic_code_sql/` come from the MIT Laboratory for Computational Physiology. Their license is in that folder.
