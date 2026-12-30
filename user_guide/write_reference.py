@@ -73,7 +73,9 @@ def code(value):
 
 def told(value):
     """A value in words. Only parts of a list that hold a comma are quoted."""
-    if value is None or value == [] or value == "":
+    if value is None:
+        return "no limit"
+    if value == [] or value == "":
         return "none"
     if isinstance(value, bool):
         return "yes" if value else "no"

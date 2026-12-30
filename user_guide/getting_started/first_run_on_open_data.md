@@ -48,4 +48,4 @@ cts table mimiciv --by sepsis --demo
 | Died in the hospital | 17 (13.0%) | 13 (22.8%) | 4 (5.4%) |
 :::
 
-Every command in [Using the data](../using_the_data/the_three_tables.md) works on the demo in the same way: add `--demo`.
+Every command in [Using the data](../using_the_data/the_three_tables.md) works on the demo too: add `--demo`. In the paths on those pages, write `study/demo/` for `study/`, and `demo/` for `full/`.

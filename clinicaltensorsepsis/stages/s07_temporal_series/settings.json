@@ -1,5 +1,5 @@
 {
-  "protocol": "The temporal series stage turns the events of stage 02 into one row per ICU stay and hour. A row holds what became known in the hour that ended then, and nothing later. Beside every value stand the number of readings behind it and the minute of the newest reading so far, so that nobody has to guess what was measured. Nothing is filled in. Filling, and anything that learns from data, happens when the series are loaded, and learns from the training patients only.",
+  "protocol": "The temporal series stage turns the events of stage 02 into one row per ICU stay and hour. A row holds what became known in the hour that ended then, and nothing later. Beside every value stand the number of readings behind it and the minute of the newest reading so far, so that nobody has to guess what was measured. Nothing is filled in. Filling the gaps, and anything else that learns from data, is left to the study, and should learn from the training patients only.",
   "settings": {
     "grid_minutes": {
       "value": 60,
@@ -40,7 +40,7 @@
     },
     "the last hour": {
       "value": "the last full hour of the ICU stay",
-      "reason": "How much of the series a task may use is decided where the task is defined."
+      "reason": "How many of these hours a study uses depends on its question."
     },
     "a total of the coma scale that was not charted": {
       "value": "the sum of its parts",
